@@ -29,7 +29,7 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 
 - **Maze:** 100 for each door opened. Finishing adds 300, plus 100 for each life left and up to 200 for speed.
 - **Leaf Jump:** 10 for each coin and up to 100 for height. Reaching the top adds 200, plus 50 for each life left.
-- **Squash the Mole:** 1 for each mole squashed in the 3:00 time limit. Clock moles add 5 seconds, bombs take 10.
+- **Squash the Mole:** 1 for each mole squashed in the 1:30 time limit. Clock moles add 5 seconds, bombs take 10.
 
 ### Game rules, from the sketches
 

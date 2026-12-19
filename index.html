@@ -644,7 +644,7 @@ function leafScore(won){ return lf.coins*10 + Math.round(clamp(lf.high/lf.topY, 
 function leafLose(){ endGame({won:false, title:t("noLives"), text:t("leafLose", {n:lf.coins}), score:leafScore(false)}); }
 
 /* =====================================================================
-   GAME 3: SQUASH THE MOLE   (time limit 3:00, count how many moles)
+   GAME 3: SQUASH THE MOLE   (time limit 1:30, count how many moles)
    mole: squash it!   clock mole: more time   bomb: don't click, it explodes, less time
    Score: one for each mole squashed.
    ===================================================================== */
@@ -653,7 +653,7 @@ const MOLE_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mole
 const mole = {
   key:"mole", pad:"", dom:true,
   init(){
-    mo.time = 180; mo.count = 0; mo.best = Store.best("mole"); mo.el = 0; mo.next = .7; mo.holes = [];
+    mo.time = 90; mo.count = 0; mo.best = Store.best("mole"); mo.el = 0; mo.next = .7; mo.holes = [];
     const box = $("moles"); box.innerHTML = "";
     for(let i=0;i<8;i++){
       const b = document.createElement("button"); b.className = "hole"; b.setAttribute("aria-label", "—");
@@ -668,7 +668,7 @@ const mole = {
   update(dt){
     mo.time -= dt; mo.el += dt;
     if(mo.time <= 0){ moleEnd(); return; }
-    const hard = clamp(mo.el/150, 0, 1);
+    const hard = clamp(mo.el/75, 0, 1);   // moles speed up over the 90 seconds
     for(const h of mo.holes) if(h.type && mo.el >= h.until) moleHide(h);
     mo.next -= dt;
     if(mo.next <= 0){
