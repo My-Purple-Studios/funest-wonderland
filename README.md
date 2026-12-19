@@ -1,0 +1,61 @@
+# Funest Wonderland
+
+Three free kids' games (Maze, Leaf Jump, Squash the Mole) with a start page, a printable flyer, and a shared leaderboard. The games, the look and the name were designed by a young game maker from hand-drawn sketches.
+
+Live site: https://my-purple-studios.github.io/funest-wonderland/
+
+## What is in this repository
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The whole site in one file: start page, name form, the three games, leaderboard, and the two fonts embedded. GitHub Pages serves it from the `main` branch. |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
+| `sheet/Code.gs` | The Google Apps Script that stores players, scores and ratings in a Google Sheet and returns the top 10. |
+| `flyer/flyer.pdf` | The A4 flyer, ready to print. Its QR code opens the live site. |
+| `flyer/flyer.html` | The same flyer as a standalone page (fonts embedded). |
+| `flyer/Main.dc.html`, `flyer/canvas.json` | The flyer's editable source, a Claude Design artboard. |
+
+## How the site works
+
+- **One file, no build step.** Edit `index.html` directly. The script at the bottom is plain JavaScript; styles sit beside the section they belong to.
+- **Player.** On first load a form asks for a name (required), age and where from (both optional). Saved in the browser's `localStorage`.
+- **Hero.** Bunny, ladybug, kid or unicorn, picked on the start page.
+- **Tries.** 3 per game, per player, per day (local date). Kept in `localStorage`.
+- **Ratings.** After a game ends, or when tries run out, the player is asked for 1 to 5 stars and an optional comment, once per game per day.
+- **Languages.** English, European Portuguese and Japanese (mostly kana, for young readers). All text is in the `T` object near the top of the script; every key must exist in all three languages. The first visit follows the browser language.
+- **Routing.** `#maze`, `#leaf-jump`, `#squash-the-mole`, `#leaderboard`; anything else is the start page.
+
+### Scoring
+
+- **Maze:** 100 for each door opened. Finishing adds 300, plus 100 for each life left and up to 200 for speed.
+- **Leaf Jump:** 10 for each coin and up to 100 for height. Reaching the top adds 200, plus 50 for each life left.
+- **Squash the Mole:** 1 for each mole squashed in the 3:00 time limit. Clock moles add 5 seconds, bombs take 10.
+
+### Game rules, from the sketches
+
+- **Maze:** 3 lives. One of three levers opens the first door and a wrong lever costs a life. Poison apples cost a life, a heart gives one back, a second lever opens the last door.
+- **Leaf Jump:** 3 lives. Normal leaves may hold a coin, fast leaves slide, sting leaves cost a life, golden leaves give a life, falling costs a life. Reach the top to win.
+- **Squash the Mole:** 8 holes, moles pop up and go back in, getting faster over time.
+
+## Shared storage
+
+`SHARED_URL` near the top of the script in `index.html` points at a Google Apps Script web app. The page always saves to the device first and also posts to that address. If it cannot be reached, the leaderboard falls back to scores from the device.
+
+- The script is attached to a Google Sheet named "Funest Wonderland data" in the owner's Google account. It writes to three tabs: `players`, `scores`, `ratings`.
+- `POST` with a JSON body adds a row. `type` is `player`, `score` or `rating`.
+- `GET` returns the top 10 for each game with name, hero and score only. Age, place and comments never leave the sheet.
+- Text is cut to length and cannot start a formula. `@OnlyCurrentDoc` limits the script to that one spreadsheet.
+- **Moderating:** delete a row in the `scores` tab to remove it from the leaderboard.
+- **Changing the script:** paste the new `sheet/Code.gs` into the sheet's Apps Script editor, then use Deploy, Manage deployments, edit, New version. That keeps the same address. A brand new deployment gets a new address, and `SHARED_URL` would have to change.
+- The endpoint is public and has no logins, so fake entries are possible.
+
+## The flyer
+
+A4, with the three steps from the sketch and a QR code for the live site. To change the address the QR points at, regenerate the QR path in `flyer/Main.dc.html` (a 33 by 33 module code drawn as one SVG path) and rebuild `flyer.html` and `flyer.pdf` from it.
+
+## Notes for whoever continues this
+
+- The site collects names, and optionally ages and places, from children. The form tells players they can use a nickname, to ask a grown-up first, and that names and scores show on the leaderboard.
+- Tested with simulated touch at 360 by 600 and 390 by 760. A sideways phone shows a "turn your phone upright" message.
+- Sound is small generated beeps, started from the Play button.
+- The fonts are Bagel Fat One and Patrick Hand, both under the SIL Open Font License, embedded so the page makes no outside requests apart from the shared storage.
