@@ -4,21 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Funest Wonderland</title>
-<meta name="claude:search" content="Funest Wonderland is a rainbow bright page of three free kids' games. Pick a hero (bunny, ladybug, kid or unicorn), then select a mode: a maze with levers, doors and poison apples, a leaf jump climb to the top, or squash the mole, a whack-a-mole game with a time limit. Each game gives three tries.">
+<meta name="claude:search" content="Funest Wonderland is a rainbow bright page of three free kids' games in English, Portuguese and Japanese. A player types a name, picks a hero (bunny, ladybug, kid or unicorn), then selects a mode: a maze with levers, doors and poison apples, a leaf jump climb to the top, or squash the mole, a whack-a-mole game with a time limit. Each game gives three tries a day, asks for a star rating, and keeps a top ten leaderboard.">
 <style>
 /* One world, one theme: a kid's black marker drawing coloured in with a full rainbow. Wobbly ink boxes on a sky. */
 :root{--ink:#1d1a2f;--sky:#bfeaff;--paper:#fffdf5;--red:#ff4d5e;--orange:#ff9a3c;--yellow:#ffd93b;--green:#3ecf6e;--blue:#3fa9ff;--purple:#a06bff;--pink:#ff7ac8;
---display:"Bagel Fat One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--body:"Patrick Hand","Comic Sans MS","Trebuchet MS",sans-serif;
+--display:"Bagel Fat One","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--body:"Patrick Hand","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP","Comic Sans MS","Trebuchet MS",sans-serif;
 --wobble:255px 18px 225px 18px/18px 225px 18px 255px;color-scheme:light}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--sky);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.35;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:4px solid var(--purple);outline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+input,textarea{user-select:text;-webkit-user-select:text;touch-action:manipulation}
+:is(button,input,textarea):focus-visible{outline:4px solid var(--purple);outline-offset:3px}
 [hidden]{display:none!important}
 html{touch-action:manipulation}
 html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
 .ink{border:3px solid var(--ink);border-radius:var(--wobble);box-shadow:4px 5px 0 var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html[lang="ja"] :is(h2,h3,strong,.go,.pop,.tab,.rk,.sc){font-weight:800}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -44,7 +48,13 @@ html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
 
 <!-- ============ Home: select mode ============ -->
 <style>
-#home{min-height:100%;padding:12px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:24px;overflow:hidden}
+#home{min-height:100%;padding:12px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:22px;overflow:hidden}
+.top{width:100%;max-width:860px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-height:44px}
+.hello{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:22px}
+.chip{background:var(--paper);border:3px solid var(--ink);border-radius:99px;padding:0 14px;min-height:44px;font-size:18px}
+.lang{display:flex;gap:6px;margin-left:auto}
+.lang button{background:var(--paper);border:3px solid var(--ink);border-radius:99px;padding:0 12px;min-height:44px;min-width:52px;font-size:18px}
+.lang button[aria-pressed="true"]{background:var(--yellow);box-shadow:2px 3px 0 var(--ink)}
 .arch{position:relative;flex:none;width:min(100vw,720px);aspect-ratio:2/1;display:flex;align-items:flex-end;justify-content:center}
 .arch::before{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:1;border-radius:50%;clip-path:inset(0 0 50% 0);
  background:radial-gradient(closest-side,transparent 0 75.2%,var(--ink) 75.2% 76%,var(--purple) 76% 80%,var(--blue) 80% 84%,var(--green) 84% 88%,var(--yellow) 88% 92%,var(--orange) 92% 96%,var(--red) 96% 99.2%,var(--ink) 99.2% 100%)}
@@ -54,14 +64,14 @@ html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
 .title span:nth-child(7n+4){color:var(--green)}.title span:nth-child(7n+5){color:var(--blue)}.title span:nth-child(7n+6){color:var(--purple)}.title span:nth-child(7n){color:var(--pink)}
 .title span:nth-child(odd){transform:rotate(-4deg)}.title span:nth-child(even){transform:rotate(3deg) translateY(4px)}
 .title .w{display:block}
-.tag{margin:0;font-size:26px;background:var(--paper);padding:4px 18px;transform:rotate(-1.5deg)}
+.tag{margin:0;font-size:clamp(19px,5.4vw,26px);text-wrap:balance;background:var(--paper);padding:4px 18px;transform:rotate(-1.5deg);text-align:center}
 .block{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
 .block h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;-webkit-text-stroke:.5px var(--ink)}
-.heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .hero{background:var(--paper);padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .12s}
 .hero b{font-size:46px;line-height:1.1;font-weight:400}
 .hero[aria-pressed="true"]{background:var(--yellow);transform:translateY(-5px) rotate(-2deg)}
-.hero::after{content:"my hero";font-size:14px;line-height:1.3;white-space:nowrap;background:var(--ink);color:var(--paper);padding:0 7px;border-radius:99px;visibility:hidden}
+.hero::after{content:attr(data-my);font-size:14px;line-height:1.3;max-width:100%;text-align:center;background:var(--ink);color:var(--paper);padding:0 7px;border-radius:99px;visibility:hidden}
 .hero[aria-pressed="true"]::after{visibility:visible}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .mode{padding:14px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:transform .12s}
@@ -71,39 +81,106 @@ html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
 .mode div{display:flex;flex-direction:column;gap:8px;align-items:center}
 .mode strong{font-family:var(--display);font-weight:400;font-size:28px;line-height:1}
 .tries{background:var(--paper);border:3px solid var(--ink);border-radius:99px;padding:0 14px;font-size:20px}
-@media (max-width:640px){.modes{grid-template-columns:1fr}.mode{flex-direction:row;text-align:left;gap:14px}.mode svg{width:110px;height:84px;flex:none}.mode div{gap:6px;align-items:flex-start}.hero b{font-size:36px}.hero{font-size:17px}}
+.lbgo{align-self:center;background:var(--yellow);padding:8px 26px;font-family:var(--display);font-size:24px;min-height:52px}
+@media (max-width:640px){.modes{grid-template-columns:1fr}.mode{flex-direction:row;text-align:left;gap:14px}.mode svg{width:110px;height:84px;flex:none}.mode div{gap:6px;align-items:flex-start}.hero b{font-size:36px}.hero{font-size:17px}.hero::after{font-size:12px}html[lang="ja"] .hero{font-size:14px}.heroes{gap:8px}}
+@media (max-width:380px){html[lang="ja"] .hero{font-size:12px}}
 </style>
 <main id="home">
+  <div class="top">
+    <div class="hello" id="hello" hidden><span id="hello-t"></span><button class="chip" id="swap" data-t="changePlayer">Change player</button></div>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="pt" aria-pressed="false">PT</button><button data-lang="ja" aria-pressed="false" lang="ja">日本語</button></div>
+  </div>
   <div class="arch"><h1 class="title" aria-label="Funest Wonderland"><span class="w" aria-hidden="true"><span>F</span><span>u</span><span>n</span><span>e</span><span>s</span><span>t</span></span><span class="w" aria-hidden="true"><span>W</span><span>o</span><span>n</span><span>d</span><span>e</span><span>r</span><span>l</span><span>a</span><span>n</span><span>d</span></span></h1></div>
-  <p class="tag ink">Play our free games!</p>
+  <p class="tag ink" data-t="tag">Play our free games!</p>
 
   <section class="block" aria-labelledby="h-hero">
-    <h2 id="h-hero">Pick your hero</h2>
+    <h2 id="h-hero" data-t="pickHero">Pick your hero</h2>
     <div class="heroes" id="heroes">
-      <button class="hero ink" data-hero="bunny" aria-pressed="true"><b>🐰</b>Bunny</button>
-      <button class="hero ink" data-hero="ladybug" aria-pressed="false"><b>🐞</b>Ladybug</button>
-      <button class="hero ink" data-hero="kid" aria-pressed="false"><b>🧒</b>Kid</button>
-      <button class="hero ink" data-hero="unicorn" aria-pressed="false"><b>🦄</b>Unicorn</button>
+      <button class="hero ink" data-hero="bunny" data-my="my hero" aria-pressed="true"><b>🐰</b><span data-t="bunny">Bunny</span></button>
+      <button class="hero ink" data-hero="ladybug" data-my="my hero" aria-pressed="false"><b>🐞</b><span data-t="ladybug">Ladybug</span></button>
+      <button class="hero ink" data-hero="kid" data-my="my hero" aria-pressed="false"><b>🧒</b><span data-t="kid">Kid</span></button>
+      <button class="hero ink" data-hero="unicorn" data-my="my hero" aria-pressed="false"><b>🦄</b><span data-t="unicorn">Unicorn</span></button>
     </div>
   </section>
 
   <section class="block" aria-labelledby="h-mode">
-    <h2 id="h-mode">Select mode</h2>
+    <h2 id="h-mode" data-t="selectMode">Select mode</h2>
     <div class="modes">
       <button class="mode ink" data-game="maze">
         <svg viewBox="0 0 170 120" aria-hidden="true"><path d="M150 112V92H22V52h52v-30h74" fill="none" stroke="#1d1a2f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 112V92H22V52h52v-30h74" fill="none" stroke="#ffd93b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="72" r="9" fill="#a06bff" stroke="#1d1a2f" stroke-width="3"/><rect x="100" y="12" width="7" height="20" fill="#a8734a" stroke="#1d1a2f" stroke-width="2.5"/><circle cx="150" cy="22" r="10" fill="#3ecf6e" stroke="#1d1a2f" stroke-width="3"/></svg>
-        <div><strong>Maze</strong><span class="tries" data-tries="maze">3 tries</span></div>
+        <div><strong data-t="maze">Maze</strong><span class="tries" data-tries="maze">3 tries</span></div>
       </button>
       <button class="mode ink" data-game="leaf">
         <svg viewBox="0 0 170 120" aria-hidden="true"><path d="M0 96q30-8 52 0M170 62q-26-8-48 0M0 30q30-8 56 0" fill="none" stroke="#1d1a2f" stroke-width="3"/><path d="M34 96q26-18 52 0q-26 18-52 0z" fill="#3ecf6e" stroke="#1d1a2f" stroke-width="3"/><path d="M84 62q26-18 52 0q-26 18-52 0z" fill="#3ecf6e" stroke="#1d1a2f" stroke-width="3"/><path d="M36 30q26-18 52 0q-26 18-52 0z" fill="#ffd93b" stroke="#1d1a2f" stroke-width="3"/><circle cx="110" cy="42" r="8" fill="#ffd93b" stroke="#1d1a2f" stroke-width="3"/><path d="M60 84q24-40 46-30" fill="none" stroke="#1d1a2f" stroke-width="2.5" stroke-dasharray="5 6"/></svg>
-        <div><strong>Leaf Jump</strong><span class="tries" data-tries="leaf">3 tries</span></div>
+        <div><strong data-t="leaf">Leaf Jump</strong><span class="tries" data-tries="leaf">3 tries</span></div>
       </button>
       <button class="mode ink" data-game="mole">
         <svg viewBox="0 0 170 120" aria-hidden="true"><rect x="0" y="84" width="170" height="36" fill="#7ed957"/><ellipse cx="85" cy="92" rx="52" ry="14" fill="#4a3324" stroke="#1d1a2f" stroke-width="3"/><svg x="45" y="14" width="80" height="80" viewBox="0 0 100 100"><use href="#mole"/></svg><path d="M33 92a52 14 0 0 0 104 0v8H33z" fill="#b98a5a" stroke="#1d1a2f" stroke-width="3"/></svg>
-        <div><strong>Squash the Mole</strong><span class="tries" data-tries="mole">3 tries</span></div>
+        <div><strong data-t="mole">Squash the Mole</strong><span class="tries" data-tries="mole">3 tries</span></div>
       </button>
     </div>
+    <button class="lbgo ink" id="lb-open">🏆 <span data-t="leaderboard">Leaderboard</span></button>
   </section>
+</main>
+
+<!-- ============ Welcome: who is playing ============ -->
+<style>
+#welcome{position:fixed;inset:0;z-index:20;background:rgba(191,234,255,.94);display:flex;padding:16px;overflow-y:auto}
+.card{background:var(--paper);padding:18px 20px 20px;max-width:380px;width:100%;margin:auto;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.card h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;margin:0;text-wrap:balance}
+.card p{margin:0;font-size:22px}
+.card ol{margin:0;padding-left:26px;text-align:left;font-size:21px}
+.go{background:var(--green);font-family:var(--display);font-size:26px;padding:6px 30px;min-height:48px;border:3px solid var(--ink);border-radius:99px;box-shadow:3px 4px 0 var(--ink)}
+.go.alt{background:var(--yellow);font-size:20px}
+.go:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+.go:disabled{opacity:.45;cursor:default}
+.field{width:100%;display:flex;flex-direction:column;gap:2px;text-align:left;font-size:20px}
+.field small{font-size:16px;color:#5b5670}
+.field input,.rate textarea{width:100%;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;font-size:22px}
+#p-err{color:#c4122a;font-size:19px}
+.card .note{font-size:17px;color:#5b5670}
+</style>
+<div id="welcome" hidden>
+  <form class="card ink" id="who" novalidate>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button></div>
+    <h3 data-t="welcome">Welcome!</h3>
+    <label class="field"><span><span data-t="fName">Your name</span> <small data-t="needed">(needed)</small></span><input id="p-name" name="name" maxlength="20" autocomplete="off" required></label>
+    <label class="field"><span><span data-t="fAge">Your age</span> <small data-t="optional">(if you want)</small></span><input id="p-age" name="age" type="number" inputmode="numeric" min="1" max="120" autocomplete="off"></label>
+    <label class="field"><span><span data-t="fFrom">Where are you from?</span> <small data-t="optional">(if you want)</small></span><input id="p-from" name="from" maxlength="40" autocomplete="off"></label>
+    <p id="p-err" role="alert" hidden data-t="nameErr">Please type your name.</p>
+    <p class="note" data-t="nick">You can use a nickname. Ask a grown-up first!</p>
+    <button class="go" type="submit" data-t="letsPlay">Let's play!</button>
+    <button class="chip" type="button" id="who-cancel" hidden data-t="cancel">Cancel</button>
+  </form>
+</div>
+
+<!-- ============ Leaderboard ============ -->
+<style>
+#lb{min-height:100%;padding:14px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.lbhead{width:100%;max-width:560px;display:flex;align-items:center;gap:12px}
+.lbhead h2{font-family:var(--display);font-weight:400;font-size:32px;margin:0}
+.pill{background:var(--yellow);border:3px solid var(--ink);border-radius:99px;padding:2px 14px;font-size:20px;min-height:44px}
+.tabs{display:flex;gap:8px;width:100%;max-width:560px}
+.tab{flex:1 1 0;min-width:0;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px 6px;min-height:52px;font-size:18px;line-height:1.1}
+.tab[aria-selected="true"]{background:var(--yellow);box-shadow:3px 4px 0 var(--ink)}
+#lb-list{list-style:none;margin:0;padding:12px;width:100%;max-width:560px;background:var(--paper);display:flex;flex-direction:column;gap:4px}
+#lb-list li{display:grid;grid-template-columns:34px 34px 1fr auto;align-items:center;gap:8px;font-size:22px;padding:4px 8px;border-radius:10px}
+#lb-list li.me{background:var(--yellow)}
+#lb-list .rk,#lb-list .sc{font-family:var(--display);font-variant-numeric:tabular-nums}
+#lb-list .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb-empty,#lb-note{margin:0;max-width:560px;text-align:center}
+#lb-note{font-size:17px;color:#4a4560}
+</style>
+<main id="lb" hidden>
+  <div class="lbhead"><button class="pill" id="lb-back" data-ta="back" aria-label="Back to all games">←</button><h2>🏆 <span data-t="leaderboard">Leaderboard</span></h2></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-lb="maze" aria-selected="true" data-t="maze">Maze</button>
+    <button class="tab" role="tab" data-lb="leaf" aria-selected="false" data-t="leaf">Leaf Jump</button>
+    <button class="tab" role="tab" data-lb="mole" aria-selected="false" data-t="mole">Squash the Mole</button>
+  </div>
+  <ol id="lb-list" class="ink" hidden></ol>
+  <p id="lb-empty" data-t="lbEmpty">No scores yet. Be the first!</p>
+  <p id="lb-note" data-t="lbLocal">Top 10 scores from this phone or computer.</p>
 </main>
 
 <!-- ============ Game screen ============ -->
@@ -111,13 +188,13 @@ html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
 #game{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--sky);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 .bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--paper);border-bottom:3px solid var(--ink)}
 .bar h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0;flex:none}
-.pill{background:var(--yellow);border:3px solid var(--ink);border-radius:99px;padding:2px 14px;font-size:20px;min-height:40px}
 #hud{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:560px){.bar{gap:8px;padding:6px 8px}.bar h2,#back .lbl{display:none}#hud{font-size:19px;gap:6px}#stage{padding:6px}}
+#play{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 #stage{flex:1;min-height:0;display:flex;justify-content:center;padding:8px}
 #board{position:relative;width:100%;max-width:560px;height:100%;overflow:hidden;background:var(--paper)}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:4px 16px;border-radius:99px;font-size:20px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:4px 16px;border-radius:99px;font-size:20px;max-width:94%;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s}
 #toast.on{opacity:1}
 #pad{display:none;padding:4px 12px 14px;justify-content:center;gap:10px;touch-action:none}
 #pad button{background:var(--paper);font-size:30px;line-height:1;height:60px;border:3px solid var(--ink);border-radius:16px;box-shadow:3px 4px 0 var(--ink);touch-action:none}
@@ -132,17 +209,16 @@ html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
 @media (hover:hover) and (pointer:fine){#pad.dpad,#pad.lr{display:none}}
 #turn{display:none;position:absolute;inset:0;z-index:5;background:var(--sky);align-items:center;justify-content:center;padding:16px}
 @media (orientation:landscape) and (max-height:480px) and (pointer:coarse){#turn{display:flex}}
-#over{position:absolute;inset:0;background:rgba(191,234,255,.88);display:flex;padding:12px;overflow-y:auto;touch-action:pan-y}
-#over .card{margin:auto}
-.card{background:var(--paper);padding:18px 20px 20px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
-.card h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;margin:0;text-wrap:balance}
-.card p{margin:0;font-size:22px}
-.card ol{margin:0;padding-left:26px;text-align:left;font-size:21px}
-.card .go{background:var(--green);font-family:var(--display);font-size:26px;padding:6px 30px;border:3px solid var(--ink);border-radius:99px;box-shadow:3px 4px 0 var(--ink)}
-.card .go.alt{background:var(--yellow);font-size:20px}
-.card .go:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+#over{position:absolute;inset:0;z-index:4;background:rgba(191,234,255,.9);display:flex;padding:12px;overflow-y:auto;touch-action:pan-y}
 .card .big{font-size:64px;line-height:1}
-@media (max-height:720px){.card{gap:6px;padding:12px 16px 16px}.card .big{font-size:40px}.card h3{font-size:28px}.card p,.card ol{font-size:18px}.card .go{font-size:22px;padding:4px 26px}}
+#o-score{font-family:var(--display);font-size:26px}
+#o-best{background:var(--yellow);border:3px solid var(--ink);border-radius:99px;padding:0 14px;font-size:18px!important}
+.rate{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;border-top:3px dashed var(--ink);padding-top:10px;margin-top:4px}
+.stars{display:flex;gap:2px}
+.stars button{background:none;border:0;padding:0;width:48px;height:48px;font-size:40px;line-height:1;color:#d9d5e8;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.stars button.on{color:var(--yellow)}
+.rate textarea{font-size:19px;resize:none}
+@media (max-height:720px){#over .card{gap:6px;padding:12px 16px 16px}#over .card .big{font-size:40px}#over .card h3{font-size:28px}#over .card p,#over .card ol{font-size:18px}#over .go{font-size:22px;padding:4px 26px}#o-score{font-size:22px}#over .card .big{font-size:34px}.stars button{width:44px;height:42px;font-size:34px}.rate textarea{height:46px;padding:6px 10px}.rate{gap:4px;padding-top:6px}}
 /* squash the mole */
 #moles{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:4px;padding:10px;background:#7ed957}
 .hole{position:relative;background:none;border:0;padding:0;touch-action:manipulation}
@@ -162,27 +238,17 @@ html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
 </style>
 <section id="game" hidden>
   <div class="bar">
-    <button class="pill" id="back" aria-label="Back to all games">← <span class="lbl">Games</span></button>
+    <button class="pill" id="back" data-ta="back" aria-label="Back to all games">← <span class="lbl" data-t="games">Games</span></button>
     <h2 id="gname">Maze</h2>
     <div id="hud" aria-live="off"></div>
-    <button class="pill" id="snd" aria-pressed="true" aria-label="Sound on or off">🔊</button>
+    <button class="pill" id="snd" aria-pressed="true" data-ta="sound" aria-label="Sound on or off">🔊</button>
   </div>
+  <div id="play">
   <div id="stage">
     <div id="board" class="ink">
       <canvas id="cv"></canvas>
       <div id="moles" hidden></div>
       <div id="toast" role="status"></div>
-      <div id="over">
-        <div class="card ink">
-          <div class="big" id="o-big">🐰</div>
-          <h3 id="o-title">Maze</h3>
-          <p id="o-text"></p>
-          <ol id="o-how"></ol>
-          <p id="o-tries"></p>
-          <button class="go" id="o-play">Play!</button>
-          <button class="go alt" id="o-refill" hidden>Get 3 new tries</button>
-        </div>
-      </div>
     </div>
   </div>
   <div id="pad">
@@ -191,15 +257,127 @@ html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
     <button data-dir="down" aria-label="Down">▼</button>
     <button data-dir="right" aria-label="Right">▶</button>
   </div>
-  <div id="turn"><div class="card ink"><h3>Turn your phone upright</h3><p>The games are made for a tall screen.</p></div></div>
+      <div id="over">
+        <div class="card ink">
+          <div class="big" id="o-big">🐰</div>
+          <h3 id="o-title">Maze</h3>
+          <p id="o-text"></p>
+          <p id="o-score" hidden></p>
+          <p id="o-best" hidden data-t="best">Your best score!</p>
+          <ol id="o-how"></ol>
+          <p id="o-tries"></p>
+          <button class="go" id="o-play">Play!</button>
+          <div class="rate" id="rate" hidden>
+            <p id="rate-q" data-t="rateQ">How fun was this game?</p>
+            <div class="stars" id="stars" role="radiogroup" aria-labelledby="rate-q">
+              <button type="button" role="radio" aria-checked="false" data-star="1" aria-label="1">★</button><button type="button" role="radio" aria-checked="false" data-star="2" aria-label="2">★</button><button type="button" role="radio" aria-checked="false" data-star="3" aria-label="3">★</button><button type="button" role="radio" aria-checked="false" data-star="4" aria-label="4">★</button><button type="button" role="radio" aria-checked="false" data-star="5" aria-label="5">★</button>
+            </div>
+            <label class="vh" for="rate-c" data-t="rateC">Tell us more (if you want)</label>
+            <textarea id="rate-c" rows="2" maxlength="300" data-tp="rateC" placeholder="Tell us more (if you want)"></textarea>
+            <button class="go alt" id="rate-send" disabled data-t="send">Send</button>
+          </div>
+          <p id="rate-thanks" hidden data-t="thanks">Thank you!</p>
+        </div>
+      </div>
+  </div>
+  <div id="turn"><div class="card ink"><h3 data-t="turn1">Turn your phone upright</h3><p data-t="turn2">The games are made for a tall screen.</p></div></div>
 </section>
 
 <script>
 "use strict";
-/* ---------- shared state ---------- */
+/* ---------- words in three languages ---------- */
+const T = {
+en:{ tag:"Play our free games!", pickHero:"Pick your hero", selectMode:"Select mode", myHero:"my hero",
+  bunny:"Bunny", ladybug:"Ladybug", kid:"Kid", unicorn:"Unicorn", maze:"Maze", leaf:"Leaf Jump", mole:"Squash the Mole",
+  triesN:n => n === 1 ? "1 try" : n+" tries", leaderboard:"Leaderboard", hi:"Hi, {name}!", changePlayer:"Change player",
+  welcome:"Welcome!", fName:"Your name", needed:"(needed)", fAge:"Your age", optional:"(if you want)", fFrom:"Where are you from?",
+  nameErr:"Please type your name.", nick:"You can use a nickname. Ask a grown-up first!", letsPlay:"Let's play!", cancel:"Cancel",
+  games:"Games", back:"Back to all games", sound:"Sound on or off", play:"Play!", again:"Play again",
+  triesLeft:n => n === 1 ? "You have 1 try left today." : "You have "+n+" tries left today.", noTries:"No tries left today. Come back tomorrow for 3 new tries!",
+  score:"Score: {n}", best:"Your best score!", rateQ:"How fun was this game?", rateC:"Tell us more (if you want)", send:"Send", thanks:"Thank you!",
+  lbEmpty:"No scores yet. Be the first!", lbLocal:"Top 10 scores from this phone or computer.",
+  turn1:"Turn your phone upright", turn2:"The games are made for a tall screen.",
+  mazeHow:["Go through the maze to the goal.", "Guess which lever opens the door. A wrong lever costs 1 life!", "Stay away from the poison apples. Find the heart for 1 more life."],
+  leafHow:["Jump from leaf to leaf, all the way to the top.", "Grab coins. A golden leaf with a heart gives you 1 more life.", "Spiky sting leaves and falling down cost 1 life!"],
+  moleHow:["Squash the moles when they pop up. Be quick, they go back in!", "A mole with a clock gives you more time.", "Don't click the bomb! It explodes and you get less time."],
+  apple:"Poison apple! You lose 1 life.", wrongLever:"Wrong lever! You lose 1 life.", doorShut:"The door is shut. Find the lever!", doorOpen:"Click! The door is open!", lastDoor:"The last door is open!", heart:"You found a heart! 1 more life.",
+  sting:"Ouch, a sting leaf! You lose 1 life.", special:"Special leaf! 1 more life.", fell:"You fell! You lose 1 life.", boomT:"It exploded! Less time.",
+  noLives:"No lives left", mazeWin:"You did it!", mazeWinT:"You went through the whole maze!", mazeLose:"The maze got you this time.",
+  leafWin:"You reached the top!", coins:"Coins: {n}", leafLose:"Coins: {n}. Try to reach the top!",
+  timeUp:"Time is up!", newRecord:"New record!", squashed:"Moles squashed: {n}", moles:"Moles", record:"Record", squash:"Squash!", boom:"BOOM! -10" },
+pt:{ tag:"Joga os nossos jogos grátis!", pickHero:"Escolhe o teu herói", selectMode:"Escolhe o modo", myHero:"o meu herói",
+  bunny:"Coelho", ladybug:"Joaninha", kid:"Criança", unicorn:"Unicórnio", maze:"Labirinto", leaf:"Salto das Folhas", mole:"Esmaga a Toupeira",
+  triesN:n => n === 1 ? "1 tentativa" : n+" tentativas", leaderboard:"Classificação", hi:"Olá, {name}!", changePlayer:"Mudar de jogador",
+  welcome:"Boas-vindas!", fName:"O teu nome", needed:"(obrigatório)", fAge:"A tua idade", optional:"(se quiseres)", fFrom:"De onde és?",
+  nameErr:"Escreve o teu nome, por favor.", nick:"Podes usar uma alcunha. Pergunta primeiro a um adulto!", letsPlay:"Vamos jogar!", cancel:"Cancelar",
+  games:"Jogos", back:"Voltar aos jogos", sound:"Ligar ou desligar o som", play:"Jogar!", again:"Jogar outra vez",
+  triesLeft:n => n === 1 ? "Tens 1 tentativa para hoje." : "Tens "+n+" tentativas para hoje.", noTries:"Já não tens tentativas hoje. Volta amanhã para mais 3!",
+  score:"Pontos: {n}", best:"O teu melhor resultado!", rateQ:"Gostaste deste jogo?", rateC:"Conta-nos mais (se quiseres)", send:"Enviar", thanks:"Obrigado!",
+  lbEmpty:"Ainda não há pontos. Sê o primeiro!", lbLocal:"Os 10 melhores resultados deste telemóvel ou computador.",
+  turn1:"Vira o telemóvel ao alto", turn2:"Os jogos são para um ecrã na vertical.",
+  mazeHow:["Atravessa o labirinto até à meta.", "Adivinha qual é a alavanca que abre a porta. Uma alavanca errada custa 1 vida!", "Foge das maçãs venenosas. Encontra o coração para ganhar mais 1 vida."],
+  leafHow:["Salta de folha em folha até ao topo.", "Apanha moedas. Uma folha dourada com um coração dá-te mais 1 vida.", "As folhas com picos e as quedas custam 1 vida!"],
+  moleHow:["Esmaga as toupeiras quando aparecem. Sê rápido, elas voltam a esconder-se!", "Uma toupeira com um relógio dá-te mais tempo.", "Não toques na bomba! Ela explode e ficas com menos tempo."],
+  apple:"Maçã venenosa! Perdes 1 vida.", wrongLever:"Alavanca errada! Perdes 1 vida.", doorShut:"A porta está fechada. Procura a alavanca!", doorOpen:"Clique! A porta abriu-se!", lastDoor:"A última porta abriu-se!", heart:"Encontraste um coração! Mais 1 vida.",
+  sting:"Ai, uma folha com picos! Perdes 1 vida.", special:"Folha especial! Mais 1 vida.", fell:"Caíste! Perdes 1 vida.", boomT:"Explodiu! Menos tempo.",
+  noLives:"Ficaste sem vidas", mazeWin:"Conseguiste!", mazeWinT:"Atravessaste o labirinto todo!", mazeLose:"Desta vez o labirinto ganhou.",
+  leafWin:"Chegaste ao topo!", coins:"Moedas: {n}", leafLose:"Moedas: {n}. Tenta chegar ao topo!",
+  timeUp:"Acabou o tempo!", newRecord:"Novo recorde!", squashed:"Toupeiras esmagadas: {n}", moles:"Toupeiras", record:"Recorde", squash:"Zás!", boom:"BUM! -10" },
+ja:{ tag:"むりょうゲームであそぼう！", pickHero:"ヒーローをえらぼう", selectMode:"モードをえらぼう", myHero:"マイヒーロー",
+  bunny:"うさぎ", ladybug:"てんとう虫", kid:"こども", unicorn:"ユニコーン", maze:"めいろ", leaf:"はっぱジャンプ", mole:"モグラたたき",
+  triesN:n => n+"かい", leaderboard:"ランキング", hi:"こんにちは、{name}！", changePlayer:"プレイヤーをかえる",
+  welcome:"ようこそ！", fName:"なまえ", needed:"（かならず）", fAge:"なんさい？", optional:"（かかなくてもOK）", fFrom:"どこからきたの？",
+  nameErr:"なまえをいれてね。", nick:"ニックネームでもいいよ。おうちのひとにきいてね！", letsPlay:"あそぼう！", cancel:"やめる",
+  games:"ゲーム", back:"ゲームいちらんにもどる", sound:"おとのオン・オフ", play:"スタート！", again:"もういちど",
+  triesLeft:n => "きょうはあと"+n+"かいあそべるよ。", noTries:"きょうはもうおしまい。あしたまた3かいあそべるよ！",
+  score:"スコア：{n}", best:"じこベスト！", rateQ:"このゲームはたのしかった？", rateC:"かんそう（かかなくてもOK）", send:"おくる", thanks:"ありがとう！",
+  lbEmpty:"まだスコアがないよ。いちばんになろう！", lbLocal:"このスマホやパソコンのトップ10だよ。",
+  turn1:"スマホをたてにしてね", turn2:"このゲームはたてむきであそぶよ。",
+  mazeHow:["めいろをとおって、ゴールをめざそう。", "どのレバーでドアがあくかな？はずれるとライフが1こへるよ！", "どくリンゴにきをつけて。ハートをみつけるとライフが1こふえるよ。"],
+  leafHow:["はっぱからはっぱへジャンプして、てっぺんまでいこう。", "コインをあつめよう。ハートのついたきんいろのはっぱでライフが1こふえるよ。", "トゲトゲはっぱと、おちるのにちゅうい！ライフが1こへるよ。"],
+  moleHow:["モグラがでてきたらたたこう。すぐにひっこむから、いそいでね！", "とけいをもったモグラをたたくと、じかんがふえるよ。", "ばくだんはさわっちゃダメ！ばくはつして、じかんがへるよ。"],
+  apple:"どくリンゴだ！ライフが1こへったよ。", wrongLever:"はずれのレバー！ライフが1こへったよ。", doorShut:"ドアがしまっているよ。レバーをさがそう！", doorOpen:"カチッ！ドアがあいたよ！", lastDoor:"さいごのドアがあいたよ！", heart:"ハートをみつけた！ライフが1こふえたよ。",
+  sting:"いたっ、トゲトゲはっぱ！ライフが1こへったよ。", special:"スペシャルはっぱ！ライフが1こふえたよ。", fell:"おちちゃった！ライフが1こへったよ。", boomT:"ばくはつ！じかんがへったよ。",
+  noLives:"ライフがなくなった", mazeWin:"やったね！", mazeWinT:"めいろをクリアしたよ！", mazeLose:"こんかいはめいろのかち。",
+  leafWin:"てっぺんについたよ！", coins:"コイン：{n}", leafLose:"コイン：{n}。てっぺんをめざそう！",
+  timeUp:"じかんぎれ！", newRecord:"しんきろく！", squashed:"たたいたモグラ：{n}", moles:"モグラ", record:"きろく", squash:"ペシャッ！", boom:"ドカン！-10" }
+};
+
+/* ---------- shared state and saving on this device ---------- */
 const HEROES = {bunny:"🐰", ladybug:"🐞", kid:"🧒", unicorn:"🦄"};
-const S = {hero:"bunny", tries:{maze:3, leaf:3, mole:3}};
+const MEM = {};
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); if(v != null) return JSON.parse(v); }catch(e){} return k in MEM ? MEM[k] : d; },
+  set(k, v){ MEM[k] = v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function firstLang(){ const l = (navigator.language||"en").toLowerCase(); return l.startsWith("pt") ? "pt" : l.startsWith("ja") ? "ja" : "en"; }
+const S = {hero:LS.get("funest-hero", "bunny"), lang:LS.get("funest-lang", null) || firstLang(), player:LS.get("funest-player", null)};
+if(!HEROES[S.hero]) S.hero = "bunny"; if(!T[S.lang]) S.lang = "en";
 const $ = id => document.getElementById(id);
+function t(k, v){ let s = T[S.lang][k]; if(s === undefined) s = T.en[k]; if(typeof s === "function") return s(v); if(Array.isArray(s)) return s; return String(s).replace(/\{(\w+)\}/g, (m, a) => v && v[a] !== undefined ? v[a] : m); }
+
+/* Where scores and ratings are kept. Today: on this device only. A shared store can replace these four functions. */
+const pkey = () => S.player ? S.player.name.trim().toLowerCase() : "?";
+const Store = {
+  top(game){ return Promise.resolve((LS.get("funest-scores", {})[game] || []).slice(0, 10)); },
+  best(game){ return (LS.get("funest-best", {})[pkey()] || {})[game] || 0; },
+  addScore(game, score){
+    const key = pkey(), best = LS.get("funest-best", {}), mine = best[key] || (best[key] = {}), old = mine[game] || 0;
+    if(score > old){ mine[game] = score; LS.set("funest-best", best); }
+    const all = LS.get("funest-scores", {}), rows = (all[game] || []).filter(r => r.key !== key);
+    rows.push({key, name:S.player.name, hero:S.hero, score:Math.max(score, old)}); rows.sort((a, b) => b.score - a.score);
+    all[game] = rows.slice(0, 10); LS.set("funest-scores", all); return Promise.resolve();
+  },
+  addRating(r){ const a = LS.get("funest-ratings", []); a.push(r); LS.set("funest-ratings", a.slice(-200)); return Promise.resolve(); }
+};
+/* three tries for each game, each player, each day */
+function today(){ const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2, "0")+"-"+String(d.getDate()).padStart(2, "0"); }
+function dayData(){ const d = LS.get("funest-day", null); return d && d.date === today() ? d : {date:today(), tries:{}, rated:{}}; }
+function triesLeft(g){ return Math.max(0, 3 - ((dayData().tries[pkey()] || {})[g] || 0)); }
+function useTry(g){ const d = dayData(), m = d.tries[pkey()] || (d.tries[pkey()] = {}); m[g] = (m[g] || 0) + 1; LS.set("funest-day", d); }
+function hasRated(g){ return !!(dayData().rated[pkey()] || {})[g]; }
+function markRated(g){ const d = dayData(), m = d.rated[pkey()] || (d.rated[pkey()] = {}); m[g] = true; LS.set("funest-day", d); }
+
 const INK = "#1d1a2f", EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const cv = $("cv"), ctx = cv.getContext("2d");
@@ -215,16 +393,16 @@ function wakeSound(){ try{ AC = AC || new (window.AudioContext||window.webkitAud
 function beep(kind){
   if(!soundOn || !AC) return;
   try{
-    const [f1,f2,d,type] = SOUNDS[kind], t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
-    o.type = type; o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+d);
-    g.gain.setValueAtTime(.1,t); g.gain.exponentialRampToValueAtTime(.001,t+d);
-    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+d+.02);
+    const [f1,f2,d,type] = SOUNDS[kind], t0 = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1,t0); o.frequency.exponentialRampToValueAtTime(f2,t0+d);
+    g.gain.setValueAtTime(.1,t0); g.gain.exponentialRampToValueAtTime(.001,t0+d);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+d+.02);
   }catch(e){}
 }
 
 /* ---------- small helpers ---------- */
 let toastTimer = 0;
-function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("on"), 1500); }
+function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove("on"), 1700); }
 function hearts(n){ return n > 0 ? "❤️".repeat(n) : "💔"; }
 function emoji(e, x, y, size, base){ ctx.font = size+"px "+EMOJI; ctx.textAlign = "center"; ctx.textBaseline = base||"middle"; ctx.fillStyle = INK; ctx.fillText(e, x, y); }
 function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
@@ -243,6 +421,7 @@ function poisonApple(x, y, r){
    GAME 1: MAZE   (go through the maze, 3 lives, levers open doors)
    # wall  . path  S start  G goal  H heart  a b c guess levers (one opens door 1)
    1 door one  L lever for door 2  2 door two
+   Score: 100 for each door opened; finishing adds 300, 100 for each life left and up to 200 for speed.
    ===================================================================== */
 const MAZE = [
 "#############",
@@ -264,8 +443,7 @@ const MAZE = [
 "#############"];
 const mz = {};
 const maze = {
-  name:"Maze", pad:"dpad",
-  how:["Go through the maze to the goal.", "Guess which lever opens the door. A wrong lever costs 1 life!", "Stay away from the poison apples. Find the heart for 1 more life."],
+  key:"maze", pad:"dpad",
   init(){
     mz.grid = MAZE.map(r => r.split(""));
     mz.grid.forEach((row,y) => row.forEach((c,x) => { if(c==="S"){ mz.px = x; mz.py = y; } }));
@@ -293,7 +471,7 @@ const maze = {
   draw(){
     const cols = 13, rows = 17, ts = Math.floor(Math.min(VW/cols, VH/rows)), ox = (VW-ts*cols)/2, oy = (VH-ts*rows)/2;
     ctx.fillStyle = "#fffdf5"; ctx.fillRect(0,0,VW,VH);
-    const k = Math.min(1, 1/60*14); mz.dx += (mz.px-mz.dx)*k*1.6; mz.dy += (mz.py-mz.dy)*k*1.6;
+    mz.dx += (mz.px-mz.dx)*.37; mz.dy += (mz.py-mz.dy)*.37;
     for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
       const c = mz.grid[y][x], X = ox+x*ts, Y = oy+y*ts, cx = X+ts/2, cy = Y+ts/2;
       if(c === "#"){ ctx.fillStyle = "hsl("+Math.round(y/rows*300+x*4)+" 88% 62%)"; rr(X+1, Y+1, ts-2, ts-2, ts*.24); ctx.fill(); continue; }
@@ -319,27 +497,28 @@ const maze = {
     if(!(mz.inv > 0 && Math.floor(mz.t*10)%2)) emoji(HEROES[S.hero], ox+mz.dx*ts+ts/2, oy+mz.dy*ts+ts/2+ts*.05, ts*.78);
   }
 };
-function mazeHurt(msg){
-  mz.lives--; beep("bad"); toast(msg+" You lose 1 life.");
-  if(mz.lives <= 0) endGame(false, "No lives left", "The maze got you this time.");
+function mazeScore(won){ return (mz.door1 ? 100 : 0) + (mz.door2 ? 100 : 0) + (won ? 300 + mz.lives*100 + Math.max(0, 200 - Math.floor(mz.t)) : 0); }
+function mazeHurt(key){
+  mz.lives--; beep("bad"); toast(t(key));
+  if(mz.lives <= 0) endGame({won:false, title:t("noLives"), text:t("mazeLose"), score:mazeScore(false)});
 }
 function appleCheck(){
   if(!running || mz.inv > 0) return;
-  for(const a of mz.apples){ const [ax,ay] = a.path[a.i]; if(ax === mz.px && ay === mz.py){ mz.inv = 1.5; mazeHurt("Poison apple!"); return; } }
+  for(const a of mz.apples){ const [ax,ay] = a.path[a.i]; if(ax === mz.px && ay === mz.py){ mz.inv = 1.5; mazeHurt("apple"); return; } }
 }
 function mazeMove(dx, dy){
   if(!running) return;
   const nx = mz.px+dx, ny = mz.py+dy, c = (mz.grid[ny]||[])[nx];
   if(!c || c === "#") return;
-  if((c === "1" && !mz.door1) || (c === "2" && !mz.door2)){ toast("The door is shut. Find the lever!"); return; }
+  if((c === "1" && !mz.door1) || (c === "2" && !mz.door2)){ toast(t("doorShut")); return; }
   mz.px = nx; mz.py = ny; beep("step");
   if("abc".includes(c) && !mz.lev[c]){
-    if(c === mz.correct){ mz.lev[c] = "ok"; mz.door1 = true; beep("good"); toast("Click! The door is open!"); }
-    else { mz.lev[c] = "bad"; mazeHurt("Wrong lever!"); if(!running) return; }
+    if(c === mz.correct){ mz.lev[c] = "ok"; mz.door1 = true; beep("good"); toast(t("doorOpen")); }
+    else { mz.lev[c] = "bad"; mazeHurt("wrongLever"); if(!running) return; }
   }
-  if(c === "L" && !mz.lev.L){ mz.lev.L = "ok"; mz.door2 = true; beep("good"); toast("The last door is open!"); }
-  if(c === "H" && mz.heart){ mz.heart = false; mz.lives++; beep("coin"); toast("You found a heart! 1 more life."); }
-  if(c === "G"){ endGame(true, "You did it!", "You went through the whole maze with "+mz.lives+(mz.lives===1?" life":" lives")+" left."); return; }
+  if(c === "L" && !mz.lev.L){ mz.lev.L = "ok"; mz.door2 = true; beep("good"); toast(t("lastDoor")); }
+  if(c === "H" && mz.heart){ mz.heart = false; mz.lives++; beep("coin"); toast(t("heart")); }
+  if(c === "G"){ endGame({won:true, title:t("mazeWin"), text:t("mazeWinT"), score:mazeScore(true)}); return; }
   appleCheck();
 }
 
@@ -347,12 +526,12 @@ function mazeMove(dx, dy){
    GAME 2: LEAF JUMP   (jump from leaf to leaf, reach the top, 3 lives)
    normal leaf: may hold a coin   fast leaf: moves a little fast
    sting leaf: lose 1 life        special leaf: get 1 life
+   Score: 10 for each coin, up to 100 for how high you got; the top adds 200 and 50 for each life left.
    ===================================================================== */
 const LW = 360, GRAV = 1500, JUMP = 730, RUN = 270, LEVELS = 42, GAP = 82;
 const lf = {};
 const leaf = {
-  name:"Leaf Jump", pad:"lr",
-  how:["Jump from leaf to leaf, all the way to the top.", "Grab coins. A golden leaf with a heart gives you 1 more life.", "Spiky sting leaves and falling down cost 1 life!"],
+  key:"leaf", pad:"lr",
   init(){
     lf.leaves = [{x:180, y:0, w:110, type:"normal"}];
     let x = 180;
@@ -367,7 +546,7 @@ const leaf = {
       }
     }
     lf.topY = -(LEVELS+1)*GAP;
-    lf.p = {x:180, y:-1, vy:-JUMP}; lf.dir = 0; lf.lives = 3; lf.coins = 0; lf.inv = 0; lf.t = 0;
+    lf.p = {x:180, y:-1, vy:-JUMP}; lf.dir = 0; lf.lives = 3; lf.coins = 0; lf.inv = 0; lf.t = 0; lf.high = 0;
     lf.last = lf.leaves[0]; lf.cam = null; lf.held = {};
   },
   hud(){ return hearts(lf.lives)+" 🪙"+lf.coins; },
@@ -380,15 +559,15 @@ const leaf = {
     p.x += lf.dir*RUN*dt; if(p.x < -15) p.x = LW+15; if(p.x > LW+15) p.x = -15;
     const prevY = p.y; p.vy += GRAV*dt; p.y += p.vy*dt;
     if(p.vy > 0){
-      if(prevY <= lf.topY && p.y >= lf.topY){ p.y = lf.topY; p.vy = 0; endGame(true, "You reached the top!", "You got "+lf.coins+(lf.coins===1?" coin":" coins")+" and have "+lf.lives+(lf.lives===1?" life":" lives")+" left."); return; }
+      if(prevY <= lf.topY && p.y >= lf.topY){ p.y = lf.topY; p.vy = 0; lf.high = lf.topY; endGame({won:true, title:t("leafWin"), text:t("coins", {n:lf.coins}), score:leafScore(true)}); return; }
       for(const l of lf.leaves){
         if(prevY <= l.y && p.y >= l.y && Math.abs(p.x-l.x) < l.w/2+10){
-          p.y = l.y; p.vy = -JUMP;
+          p.y = l.y; p.vy = -JUMP; lf.high = Math.min(lf.high, l.y);
           if(l.type === "sting"){
-            if(lf.inv <= 0){ lf.lives--; lf.inv = 1.2; beep("bad"); toast("Ouch, a sting leaf! You lose 1 life."); if(lf.lives <= 0){ leafLose(); return; } }
+            if(lf.inv <= 0){ lf.lives--; lf.inv = 1.2; beep("bad"); toast(t("sting")); if(lf.lives <= 0){ leafLose(); return; } }
           } else {
             lf.last = l; beep("jump");
-            if(l.type === "special" && !l.used){ l.used = true; lf.lives++; beep("good"); toast("Special leaf! 1 more life."); }
+            if(l.type === "special" && !l.used){ l.used = true; lf.lives++; beep("good"); toast(t("special")); }
             if(l.coin){ l.coin = false; lf.coins++; beep("coin"); }
           }
           break;
@@ -400,7 +579,7 @@ const leaf = {
     if(p.y > lf.cam+H+60){
       lf.lives--; beep("bad");
       if(lf.lives <= 0){ leafLose(); return; }
-      toast("You fell! You lose 1 life.");
+      toast(t("fell"));
       const l = lf.last; p.x = l.x; p.y = l.y-2; p.vy = -JUMP; lf.cam = l.y-H*.75; lf.inv = 1.2;
     }
   },
@@ -413,7 +592,6 @@ const leaf = {
     ctx.fillStyle = "rgba(255,255,255,.85)";
     for(let i=0;i<14;i++){ const cy = ((-i*290 - cam*.45) % (H+200)+H+200)%(H+200)-100, cx = (i*137)%LW; ctx.beginPath(); ctx.arc(cx,cy,22,0,7); ctx.arc(cx+24,cy+6,17,0,7); ctx.arc(cx-24,cy+7,15,0,7); ctx.fill(); }
     ctx.translate(0, -cam);
-    // the top: a rainbow and a cloud to land on
     const ty = lf.topY, RB = ["#ff4d5e","#ff9a3c","#ffd93b","#3ecf6e","#3fa9ff","#a06bff"];
     if(ty > cam-260){
       ctx.lineWidth = 12; RB.forEach((c,i) => { ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(180, ty, 150-i*12, Math.PI, 0); ctx.stroke(); });
@@ -440,35 +618,35 @@ const leaf = {
     }
     const p = lf.p; if(!(lf.inv > 0 && Math.floor(lf.t*10)%2)) emoji(HEROES[S.hero], p.x, p.y+4, 40, "bottom");
     ctx.restore();
-    // how far up you are
     ctx.fillStyle = "rgba(29,26,47,.18)"; rr(VW-14, 12, 6, VH-24, 3); ctx.fill();
     ctx.fillStyle = "#ff7ac8"; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(VW-11, 12+(VH-24)*(1-clamp(-lf.p.y/(-lf.topY),0,1)), 7, 0, 7); ctx.fill(); ctx.stroke();
   }
 };
-function leafLose(){ endGame(false, "No lives left", "You got "+lf.coins+(lf.coins===1?" coin":" coins")+". Try to reach the top!"); }
+function leafScore(won){ return lf.coins*10 + Math.round(clamp(lf.high/lf.topY, 0, 1)*100) + (won ? 200 + lf.lives*50 : 0); }
+function leafLose(){ endGame({won:false, title:t("noLives"), text:t("leafLose", {n:lf.coins}), score:leafScore(false)}); }
 
 /* =====================================================================
    GAME 3: SQUASH THE MOLE   (time limit 3:00, count how many moles)
    mole: squash it!   clock mole: more time   bomb: don't click, it explodes, less time
+   Score: one for each mole squashed.
    ===================================================================== */
 const mo = {};
 const MOLE_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mole"/></svg>';
-function moleRecord(){ try{ return +localStorage.getItem("funest-mole-record") || 0; }catch(e){ return 0; } }
 const mole = {
-  name:"Squash the Mole", pad:"", dom:true,
-  how:["Squash the moles when they pop up. Be quick, they go back in!", "A mole with a clock gives you more time.", "Don't click the bomb! It explodes and you get less time."],
+  key:"mole", pad:"", dom:true,
   init(){
-    mo.time = 180; mo.count = 0; mo.best = moleRecord(); mo.el = 0; mo.next = .7; mo.holes = [];
+    mo.time = 180; mo.count = 0; mo.best = Store.best("mole"); mo.el = 0; mo.next = .7; mo.holes = [];
     const box = $("moles"); box.innerHTML = "";
     for(let i=0;i<8;i++){
-      const b = document.createElement("button"); b.className = "hole"; b.setAttribute("aria-label", "Empty hole");
+      const b = document.createElement("button"); b.className = "hole"; b.setAttribute("aria-label", "—");
       b.innerHTML = '<span class="pit"></span><span class="well"><span class="critter"></span></span><span class="mound"></span>';
       b.addEventListener("pointerdown", e => { e.preventDefault(); moleHit(i); });
       b.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); moleHit(i); } });
       box.appendChild(b); mo.holes.push({b, type:null, until:0});
     }
   },
-  hud(){ const t = Math.max(0, Math.ceil(mo.time)), small = innerWidth < 560; return "⏱ "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+(small ? "  Moles " : "  Moles: ")+mo.count+(small ? "  Best " : "  Record: ")+Math.max(mo.best, mo.count); },
+  hud(){ const s = Math.max(0, Math.ceil(mo.time)), clock = "⏱ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0"), best = Math.max(mo.best, mo.count);
+    return innerWidth < 560 ? clock+"  🔨 "+mo.count+"  🏆 "+best : clock+"  "+t("moles")+": "+mo.count+"  "+t("record")+": "+best; },
   update(dt){
     mo.time -= dt; mo.el += dt;
     if(mo.time <= 0){ moleEnd(); return; }
@@ -481,70 +659,101 @@ const mole = {
       const h = free[Math.floor(Math.random()*free.length)], r = Math.random();
       h.type = r < .15 ? "bomb" : r < .27 ? "clock" : "mole"; h.until = mo.el + 1.6 - .75*hard;
       h.b.querySelector(".critter").innerHTML = h.type === "bomb" ? '<span class="bomb">💣</span>' : MOLE_SVG + (h.type === "clock" ? '<span class="clock">⏰</span>' : "");
-      h.b.setAttribute("aria-label", h.type === "bomb" ? "Bomb, don't click" : h.type === "clock" ? "Mole with a clock" : "Mole");
+      h.b.setAttribute("aria-label", h.type === "bomb" ? "💣" : h.type === "clock" ? t("moles")+" ⏰" : t("moles"));
       h.b.classList.add("up");
     }
   },
   draw(){}
 };
-function moleHide(h){ h.type = null; h.b.classList.remove("up","hit"); h.b.setAttribute("aria-label", "Empty hole"); }
+function moleHide(h){ h.type = null; h.b.classList.remove("up","hit"); h.b.setAttribute("aria-label", "—"); }
 function molePop(h, text, color){ const s = document.createElement("span"); s.className = "pop"; s.textContent = text; s.style.color = color; h.b.appendChild(s); setTimeout(()=>s.remove(), 620); }
 function moleHit(i){
   const h = mo.holes[i]; if(!running || !h || !h.type) return;
   const type = h.type; h.type = null; h.busy = true; h.b.classList.add("hit");
-  setTimeout(()=>{ h.busy = false; h.b.classList.remove("up","hit"); h.b.setAttribute("aria-label", "Empty hole"); }, 170);
+  setTimeout(()=>{ h.busy = false; h.b.classList.remove("up","hit"); h.b.setAttribute("aria-label", "—"); }, 170);
   if(type === "bomb"){
-    mo.time -= 10; beep("boom"); molePop(h, "BOOM! -10", "#ff9a3c"); toast("It exploded! Less time.");
+    mo.time -= 10; beep("boom"); molePop(h, t("boom"), "#ff9a3c"); toast(t("boomT"));
     const bd = $("board"); bd.classList.remove("shake"); void bd.offsetWidth; bd.classList.add("shake");
   } else {
     mo.count++; beep("squash");
-    if(type === "clock"){ mo.time += 5; beep("good"); molePop(h, "+5 time", "#ffd93b"); } else molePop(h, "Squash!", "#fffdf5");
+    if(type === "clock"){ mo.time += 5; beep("good"); molePop(h, "+5 ⏱", "#ffd93b"); } else molePop(h, t("squash"), "#fffdf5");
   }
 }
 function moleEnd(){
   mo.time = 0; mo.holes.forEach(moleHide);
-  const old = moleRecord(), isNew = mo.count > old;
-  if(isNew){ try{ localStorage.setItem("funest-mole-record", mo.count); }catch(e){} }
-  endGame(isNew, isNew ? "New record!" : "Time is up!", "You squashed "+mo.count+(mo.count===1?" mole":" moles")+". "+(isNew ? "That is your best ever!" : "Your record is "+old+"."), isNew ? "🏆" : "⏰");
+  const isNew = mo.count > mo.best;
+  endGame({won:isNew, title:t(isNew ? "newRecord" : "timeUp"), text:t("squashed", {n:mo.count}), big:isNew ? "🏆" : "⏰", score:mo.count});
 }
 
 /* ---------- screens, tries, loop ---------- */
 const GAMES = {maze, leaf, mole}, HASH = {maze:"maze", leaf:"leaf-jump", mole:"squash-the-mole"};
+let lbGame = "maze";
+function applyLang(){
+  document.documentElement.lang = {en:"en", pt:"pt-PT", ja:"ja"}[S.lang];
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll("[data-tp]").forEach(el => { el.placeholder = t(el.dataset.tp); });
+  document.querySelectorAll("[data-ta]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.ta)); });
+  document.querySelectorAll(".hero").forEach(b => { b.dataset.my = t("myHero"); });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)));
+  renderHome(); if(!$("lb").hidden) renderBoard();
+}
 function renderHome(){
   document.querySelectorAll(".hero").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hero === S.hero)));
-  document.querySelectorAll("[data-tries]").forEach(el => { const n = S.tries[el.dataset.tries]; el.textContent = n+(n===1?" try":" tries"); });
+  document.querySelectorAll("[data-tries]").forEach(el => { el.textContent = t("triesN", S.player ? triesLeft(el.dataset.tries) : 3); });
+  $("hello").hidden = !S.player; if(S.player) $("hello-t").textContent = t("hi", {name:S.player.name});
 }
+function renderBoard(){
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.lb === lbGame)));
+  const game = lbGame;
+  Store.top(game).then(rows => {
+    if(game !== lbGame) return;
+    const ol = $("lb-list"); ol.innerHTML = ""; ol.hidden = !rows.length; $("lb-empty").hidden = !!rows.length;
+    rows.forEach((r, i) => {
+      const li = document.createElement("li"); if(r.key === pkey()) li.className = "me";
+      [["rk", i+1], ["", HEROES[r.hero] || "🙂"], ["nm", r.name], ["sc", r.score]].forEach(([c, v]) => { const s = document.createElement("span"); if(c) s.className = c; s.textContent = v; li.appendChild(s); });
+      ol.appendChild(li);
+    });
+  });
+}
+function show(view){ $("home").hidden = view !== "home"; $("lb").hidden = view !== "lb"; if(view === "home") renderHome(); if(view === "lb") renderBoard(); }
+function openWelcome(){ $("who").reset(); $("p-err").hidden = true; $("who-cancel").hidden = !S.player; $("welcome").hidden = false; }
 function fit(){
   const r = $("board").getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio||1, 2);
   VW = Math.max(120, r.width-6); VH = Math.max(160, r.height-6);
   cv.width = Math.round(VW*dpr); cv.height = Math.round(VH*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
 }
+let stars = 0;
+function setStars(n){ stars = n; document.querySelectorAll("#stars button").forEach(b => { const on = +b.dataset.star <= n; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(+b.dataset.star === n)); }); $("rate-send").disabled = n < 1; }
 function showOver(o){
   $("o-big").textContent = o.big; $("o-title").textContent = o.title; $("o-text").textContent = o.text||""; $("o-text").hidden = !o.text;
-  const how = $("o-how"); how.innerHTML = ""; (o.how||[]).forEach(t => { const li = document.createElement("li"); li.textContent = t; how.appendChild(li); }); how.hidden = !o.how;
-  const n = S.tries[curId]; $("o-tries").textContent = n > 0 ? "You have "+n+(n===1?" try":" tries")+" left." : "No tries left for this game.";
-  $("o-play").hidden = n <= 0; $("o-play").textContent = o.again ? "Play again" : "Play!"; $("o-refill").hidden = n > 0;
-  $("over").hidden = false;
+  $("o-score").hidden = o.score === undefined; if(o.score !== undefined) $("o-score").textContent = t("score", {n:o.score}); $("o-best").hidden = !(o.best && o.score > 0);
+  const how = $("o-how"); how.innerHTML = ""; (o.how||[]).forEach(line => { const li = document.createElement("li"); li.textContent = line; how.appendChild(li); }); how.hidden = !o.how;
+  const n = triesLeft(curId); $("o-tries").textContent = n > 0 ? t("triesLeft", n) : t("noTries");
+  $("o-play").hidden = n <= 0; $("o-play").textContent = t(o.again ? "again" : "play");
+  const ask = (o.again || n <= 0) && !hasRated(curId);   // ask after a game, or when the tries are used up
+  $("rate").hidden = !ask; $("rate-thanks").hidden = true; if(ask){ setStars(0); $("rate-c").value = ""; }
+  $("over").hidden = false; $("over").scrollTop = 0;
 }
+function intro(){ showOver({big: curId === "mole" ? "🔨" : HEROES[S.hero], title:t(cur.key), how:triesLeft(curId) > 0 ? t(cur.key+"How") : null}); }
 function openGame(id){
   curId = id; cur = GAMES[id]; running = false; hudText = "";
-  $("home").hidden = true; $("game").hidden = false; document.documentElement.classList.add("playing"); $("gname").textContent = cur.name;
+  $("home").hidden = true; $("lb").hidden = true; $("game").hidden = false; document.documentElement.classList.add("playing"); $("gname").textContent = t(cur.key);
   $("pad").className = cur.pad; $("cv").hidden = !!cur.dom; $("moles").hidden = !cur.dom;
-  fit(); cur.init();
-  showOver({big: id === "mole" ? "🔨" : HEROES[S.hero], title:cur.name, how:cur.how});
+  fit(); cur.init(); intro();
   cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame);
 }
-function closeGame(){ running = false; cancelAnimationFrame(raf); cur = null; curId = null; document.documentElement.classList.remove("playing"); $("game").hidden = true; $("home").hidden = false; renderHome(); }
+function closeGame(){ running = false; cancelAnimationFrame(raf); cur = null; curId = null; document.documentElement.classList.remove("playing"); $("game").hidden = true; }
 function play(){
-  if(S.tries[curId] <= 0) return;
-  S.tries[curId]--; wakeSound(); cur.init(); $("over").hidden = true; running = true; last = performance.now();
+  if(triesLeft(curId) <= 0) return;
+  useTry(curId); wakeSound(); cur.init(); $("over").hidden = true; running = true; last = performance.now();
 }
-function endGame(won, title, text, big){
-  if(!running) return; running = false; if(won) beep("win");
-  setTimeout(() => { if(cur) showOver({big: big || (won ? "🎉" : "😵"), title, text, again:true}); }, 550);
+function endGame(o){
+  if(!running) return; running = false; if(o.won) beep("win");
+  const id = curId, best = o.score > Store.best(id); if(o.score > 0) Store.addScore(id, o.score);
+  setTimeout(() => { if(cur && curId === id) showOver({big:o.big || (o.won ? "🎉" : "😵"), title:o.title, text:o.text, score:o.score, best, again:true}); }, 550);
 }
-function frame(t){
-  const dt = Math.min((t-last)/1000, 1/30); last = t;
+function frame(now){
+  const dt = Math.min((now-last)/1000, 1/30); last = now;
   if(cur){
     if(running) cur.update(dt);
     if(cur){ cur.draw(); const h = cur.hud(); if(h !== hudText){ hudText = h; $("hud").textContent = h; } }
@@ -553,16 +762,37 @@ function frame(t){
 }
 function route(){
   const h = location.hash.replace("#",""), id = Object.keys(HASH).find(k => HASH[k] === h);
-  if(id){ if(curId !== id) openGame(id); } else if(cur) closeGame();
+  if(!S.player){ if(cur) closeGame(); show("home"); openWelcome(); return; }
+  if(id){ if(curId !== id) openGame(id); return; }
+  if(cur) closeGame();
+  show(h === "leaderboard" ? "lb" : "home");
 }
 
 /* ---------- input ---------- */
-$("heroes").addEventListener("click", e => { const b = e.target.closest(".hero"); if(b){ S.hero = b.dataset.hero; renderHome(); } });
+document.addEventListener("click", e => { const b = e.target.closest(".lang button"); if(b){ S.lang = b.dataset.lang; LS.set("funest-lang", S.lang); applyLang(); } });
+$("heroes").addEventListener("click", e => { const b = e.target.closest(".hero"); if(b){ S.hero = b.dataset.hero; LS.set("funest-hero", S.hero); renderHome(); } });
 document.querySelectorAll(".mode").forEach(b => b.addEventListener("click", () => { location.hash = HASH[b.dataset.game]; route(); }));
+$("lb-open").addEventListener("click", () => { location.hash = "leaderboard"; route(); });
+$("lb-back").addEventListener("click", () => { location.hash = "home"; route(); });
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { lbGame = b.dataset.lb; renderBoard(); }));
 $("back").addEventListener("click", () => { location.hash = "home"; route(); });
 $("snd").addEventListener("click", () => { soundOn = !soundOn; $("snd").textContent = soundOn ? "🔊" : "🔇"; $("snd").setAttribute("aria-pressed", String(soundOn)); if(soundOn) wakeSound(); });
 $("o-play").addEventListener("click", play);
-$("o-refill").addEventListener("click", () => { S.tries[curId] = 3; showOver({big: curId === "mole" ? "🔨" : HEROES[S.hero], title:cur.name, how:cur.how}); });
+$("swap").addEventListener("click", openWelcome);
+$("who-cancel").addEventListener("click", () => { $("welcome").hidden = true; });
+$("who").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("p-name").value.trim().slice(0, 20), age = parseInt($("p-age").value, 10), from = $("p-from").value.trim().slice(0, 40);
+  if(!name){ $("p-err").hidden = false; $("p-name").focus(); return; }
+  S.player = {name, age: age >= 1 && age <= 120 ? age : null, from: from || null}; LS.set("funest-player", S.player);
+  $("welcome").hidden = true; route();
+});
+$("stars").addEventListener("click", e => { const b = e.target.closest("[data-star]"); if(b) setStars(+b.dataset.star); });
+$("rate-send").addEventListener("click", () => {
+  if(stars < 1 || !curId) return;
+  Store.addRating({game:curId, stars, comment:$("rate-c").value.trim().slice(0, 300) || null, name:S.player.name, age:S.player.age, from:S.player.from, lang:S.lang, at:new Date().toISOString()});
+  markRated(curId); $("rate").hidden = true; $("rate-thanks").hidden = false;
+});
 addEventListener("hashchange", route);
 addEventListener("resize", () => { if(cur) fit(); });
 $("game").addEventListener("contextmenu", e => e.preventDefault());
@@ -587,13 +817,14 @@ const cvUp = e => {
 };
 ["pointerup","pointercancel","pointerleave"].forEach(ev => cv.addEventListener(ev, cvUp));
 
-/* ---------- start (keeps hero and tries if the page reloads under you) ---------- */
+/* ---------- start (keeps player, hero and language if the page reloads under you) ---------- */
 function start(d){
   if(d && HEROES[d.hero]) S.hero = d.hero;
-  if(d && d.tries) for(const k in S.tries) if(Number.isFinite(d.tries[k])) S.tries[k] = clamp(d.tries[k]|0, 0, 3);
-  renderHome(); route();
+  if(d && T[d.lang]) S.lang = d.lang;
+  if(d && d.player && d.player.name && !S.player) S.player = d.player;
+  applyLang(); route();
 }
-window.claude?.hot?.snapshot?.(() => ({hero:S.hero, tries:S.tries}));
+window.claude?.hot?.snapshot?.(() => ({hero:S.hero, lang:S.lang, player:S.player}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
 </body>
