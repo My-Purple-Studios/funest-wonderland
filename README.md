@@ -53,7 +53,7 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 - **Moderating:** delete a row in the `scores` tab to remove it from the leaderboard.
 - **Changing the script:** paste the new `sheet/Code.gs` into the sheet's Apps Script editor, then use Deploy, Manage deployments, edit, New version. That keeps the same address. A brand new deployment gets a new address, and `SHARED_URL` would have to change.
 - The endpoint is public and has no logins, so fake entries are possible.
-- **Adding a game:** the script only accepts the games named in its `GAMES` list. Until a new game is added there and a new version is deployed, its scores stay on the player's device.
+- **Adding a game:** the script accepts any short lower-case game name, so a new game's scores are saved without touching it. Its `GAMES` list only makes sure a game with no scores yet still gets an empty top 10; until a new game has its first shared score or is added to that list, the page shows scores from the device.
 
 ## The flyer
 

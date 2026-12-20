@@ -1,7 +1,9 @@
 /** @OnlyCurrentDoc */
 // Funest Wonderland: saves players, scores and ratings into this spreadsheet
 // and gives the game page the top 10 for each game (name, hero and score only).
-const GAMES = ["maze", "leaf", "mole"];
+// Games the site has today. Any other short lower-case game name is accepted too, so a new game needs no change here.
+const GAMES = ["maze", "leaf", "mole", "words", "quiz"];
+const GAME = /^[a-z]{2,12}$/;
 const HEAD = {
   players: ["when", "name", "age", "from", "language"],
   scores: ["when", "game", "name", "hero", "score"],
@@ -36,9 +38,9 @@ function doPost(e) {
   try {
     if (d.type === "player") {
       tab_("players").appendRow([now, text_(d.name, 20), num_(d.age, 1, 120), text_(d.from, 40), text_(d.lang, 5)]);
-    } else if (d.type === "score" && GAMES.indexOf(d.game) >= 0) {
+    } else if (d.type === "score" && GAME.test(d.game)) {
       tab_("scores").appendRow([now, d.game, text_(d.name, 20), text_(d.hero, 10), num_(d.score, 0, 100000)]);
-    } else if (d.type === "rating" && GAMES.indexOf(d.game) >= 0) {
+    } else if (d.type === "rating" && GAME.test(d.game)) {
       tab_("ratings").appendRow([now, d.game, num_(d.stars, 1, 5), text_(d.comment, 300), text_(d.name, 20), num_(d.age, 1, 120), text_(d.from, 40), text_(d.lang, 5)]);
     } else {
       return json_({ ok: false });
@@ -50,15 +52,17 @@ function doPost(e) {
 }
 
 function doGet() {
-  const rows = tab_("scores").getDataRange().getValues().slice(1), top = {};
-  GAMES.forEach(function (g) {
-    const best = {};
-    rows.forEach(function (r) {
-      if (r[1] !== g) return;
-      const key = String(r[2]).trim().toLowerCase(), score = Number(r[4]) || 0;
-      if (!best[key] || score > best[key].score) best[key] = { name: String(r[2]), hero: String(r[3]), score: score };
-    });
-    top[g] = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 10);
+  const rows = tab_("scores").getDataRange().getValues().slice(1), best = {}, top = {};
+  rows.forEach(function (r) {
+    const g = String(r[1]);
+    if (!GAME.test(g)) return;
+    if (!best[g]) { if (Object.keys(best).length >= 30) return; best[g] = {}; }
+    const key = String(r[2]).trim().toLowerCase(), score = Number(r[4]) || 0;
+    if (!best[g][key] || score > best[g][key].score) best[g][key] = { name: String(r[2]), hero: String(r[3]), score: score };
   });
+  Object.keys(best).forEach(function (g) {
+    top[g] = Object.keys(best[g]).map(function (k) { return best[g][k]; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 10);
+  });
+  GAMES.forEach(function (g) { if (!top[g]) top[g] = []; });
   return json_(top);
 }
