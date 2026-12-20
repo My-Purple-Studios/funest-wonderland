@@ -226,16 +226,23 @@ html[lang="ja"] :is(h2,h3,strong,.go,.pop,.tab,.rk,.sc){font-weight:800}
 .rate textarea{font-size:19px;resize:none}
 @media (max-height:720px){#over .card{gap:6px;padding:12px 16px 16px}#over .card .big{font-size:40px}#over .card h3{font-size:28px}#over .card p,#over .card ol{font-size:18px}#over .go{font-size:22px;padding:4px 26px}#o-score{font-size:22px}#over .card .big{font-size:34px}.stars button{width:44px;height:42px;font-size:34px}.rate textarea{height:46px;padding:6px 10px}.rate{gap:4px;padding-top:6px}}
 /* word search */
-#wsearch{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;background:var(--paper)}
+#wsearch{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;background:var(--paper)}
 .ws-find{margin:0;font-family:var(--display);font-size:24px;line-height:1.1;text-align:center}
 #ws-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:300px;aspect-ratio:1;font-size:22px;touch-action:none}
 .ws-c{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0;font-family:var(--display);font-size:inherit;line-height:1;touch-action:none}
 .ws-c.sel{background:var(--yellow)}
 .ws-c.anchor{outline:4px solid var(--purple);outline-offset:-1px}
-#ws-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#ws-list li{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:0 14px;font-size:22px;line-height:1.5}
+#ws-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#ws-list li{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:0 10px;font-size:19px;line-height:1.45}
 #ws-list li.done{text-decoration:line-through;text-decoration-thickness:3px}
-html[lang="ja"] .ws-c{font-weight:800}
+#ws-mean{flex:1 1 0;min-height:60px;width:100%;max-width:480px;overflow-y:auto;touch-action:pan-y;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px 8px;text-align:left}
+#ws-mean h3{font-family:var(--display);font-weight:400;font-size:18px;line-height:1.2;margin:0 0 2px}
+#ws-mean p{margin:0;font-size:18px;color:#5b5670}
+#ws-defs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+#ws-defs li{font-size:18px;line-height:1.25}
+#ws-defs b{font-family:var(--display);font-weight:400;padding:0 6px;border-radius:6px;margin-right:4px}
+#o-how.small{font-size:17px;list-style:none;padding-left:0;text-align:center}
+html[lang="ja"] .ws-c,html[lang="ja"] #ws-defs b{font-weight:800}
 /* squash the mole */
 #moles{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:4px;padding:10px;background:#7ed957}
 .hole{position:relative;background:none;border:0;padding:0;touch-action:manipulation}
@@ -265,7 +272,7 @@ html[lang="ja"] .ws-c{font-weight:800}
     <div id="board" class="ink">
       <canvas id="cv"></canvas>
       <div id="moles" hidden></div>
-      <div id="wsearch" hidden><p class="ws-find"><span id="ws-hero">🐰</span> <span data-t="wordsFind">Find the words</span></p><div id="ws-grid"></div><ul id="ws-list"></ul></div>
+      <div id="wsearch" hidden><p class="ws-find"><span id="ws-hero">🐰</span> <span data-t="wordsFind">Find the words</span></p><div id="ws-grid"></div><ul id="ws-list"></ul><section id="ws-mean" aria-live="polite"><h3 data-t="meanings">What the words mean</h3><p id="ws-hint" data-t="meaningsHint">Find a word to see what it means!</p><ul id="ws-defs"></ul></section></div>
       <div id="toast" role="status"></div>
     </div>
   </div>
@@ -322,8 +329,8 @@ en:{ tag:"Play our free games!", pickHero:"Pick your hero", selectMode:"Select m
   sting:"Ouch, a sting leaf! You lose 1 life.", special:"Special leaf! 1 more life.", fell:"You fell! You lose 1 life.", boomT:"It exploded! Less time.",
   noLives:"No lives left", mazeWin:"You did it!", mazeWinT:"You went through the whole maze!", mazeLose:"The maze got you this time.",
   leafWin:"You reached the top!", coins:"Coins: {n}", leafLose:"Coins: {n}. Try to reach the top!",
-  wordList:["TABLE", "CHAIR", "MOSS", "PEN"], wordsFind:"Find the words", wordsFound:"You found {w}!", wordsWin:"You found them all!", wordsCount:"Words found: {n} of {m}",
-  wordsHow:["Find the hidden words in the letters.", "Slide your finger from the first letter to the last. Words go across or down.", "Find them all before the time runs out!"],
+  meanings:"What the words mean", meaningsHint:"Find a word to see what it means!", wordsFind:"Find the words", wordsFound:"You found {w}!", wordsWin:"You found them all!", wordsCount:"Words found: {n} of {m}",
+  wordsHow:["Find the hidden words in the letters.", "Slide your finger from the first letter to the last. Words go across or down.", "Find all five before the time runs out, and see what each word means!"],
   timeUp:"Time is up!", newRecord:"New record!", squashed:"Moles squashed: {n}", moles:"Moles", record:"Record", squash:"Squash!", boom:"BOOM! -10" },
 pt:{ tag:"Joga os nossos jogos grátis!", pickHero:"Escolhe o teu herói", selectMode:"Escolhe o modo", myHero:"o meu herói",
   bunny:"Coelho", ladybug:"Joaninha", kid:"Criança", unicorn:"Unicórnio", maze:"Labirinto", leaf:"Salto das Folhas", mole:"Esmaga a Toupeira", words:"Sopa de Letras",
@@ -342,8 +349,8 @@ pt:{ tag:"Joga os nossos jogos grátis!", pickHero:"Escolhe o teu herói", selec
   sting:"Ai, uma folha com picos! Perdes 1 vida.", special:"Folha especial! Mais 1 vida.", fell:"Caíste! Perdes 1 vida.", boomT:"Explodiu! Menos tempo.",
   noLives:"Ficaste sem vidas", mazeWin:"Conseguiste!", mazeWinT:"Atravessaste o labirinto todo!", mazeLose:"Desta vez o labirinto ganhou.",
   leafWin:"Chegaste ao topo!", coins:"Moedas: {n}", leafLose:"Moedas: {n}. Tenta chegar ao topo!",
-  wordList:["MESA", "CADEIRA", "MUSGO", "CANETA"], wordsFind:"Encontra as palavras", wordsFound:"Encontraste {w}!", wordsWin:"Encontraste todas!", wordsCount:"Palavras encontradas: {n} de {m}",
-  wordsHow:["Encontra as palavras escondidas nas letras.", "Desliza o dedo da primeira letra até à última. As palavras estão na horizontal ou na vertical.", "Encontra todas antes de o tempo acabar!"],
+  meanings:"O que as palavras querem dizer", meaningsHint:"Encontra uma palavra para saberes o que quer dizer!", wordsFind:"Encontra as palavras", wordsFound:"Encontraste {w}!", wordsWin:"Encontraste todas!", wordsCount:"Palavras encontradas: {n} de {m}",
+  wordsHow:["Encontra as palavras escondidas nas letras.", "Desliza o dedo da primeira letra até à última. As palavras estão na horizontal ou na vertical.", "Encontra as cinco antes de o tempo acabar e descobre o que cada palavra quer dizer!"],
   timeUp:"Acabou o tempo!", newRecord:"Novo recorde!", squashed:"Toupeiras esmagadas: {n}", moles:"Toupeiras", record:"Recorde", squash:"Zás!", boom:"BUM! -10" },
 ja:{ tag:"むりょうゲームであそぼう！", pickHero:"ヒーローをえらぼう", selectMode:"モードをえらぼう", myHero:"マイヒーロー",
   bunny:"うさぎ", ladybug:"てんとう虫", kid:"こども", unicorn:"ユニコーン", maze:"めいろ", leaf:"はっぱジャンプ", mole:"モグラたたき", words:"ことばさがし",
@@ -362,8 +369,8 @@ ja:{ tag:"むりょうゲームであそぼう！", pickHero:"ヒーローをえ
   sting:"いたっ、トゲトゲはっぱ！ライフが1こへったよ。", special:"スペシャルはっぱ！ライフが1こふえたよ。", fell:"おちちゃった！ライフが1こへったよ。", boomT:"ばくはつ！じかんがへったよ。",
   noLives:"ライフがなくなった", mazeWin:"やったね！", mazeWinT:"めいろをクリアしたよ！", mazeLose:"こんかいはめいろのかち。",
   leafWin:"てっぺんについたよ！", coins:"コイン：{n}", leafLose:"コイン：{n}。てっぺんをめざそう！",
-  wordList:["つくえ", "いす", "こけ", "ぺん"], wordsFind:"ことばをさがそう", wordsFound:"「{w}」をみつけた！", wordsWin:"ぜんぶみつけたよ！", wordsCount:"みつけたことば：{m}このうち{n}こ",
-  wordsHow:["もじのなかにかくれたことばをさがそう。", "さいしょのもじからさいごのもじまで、ゆびでなぞってね。ことばはよこかたてにならんでいるよ。", "じかんがなくなるまえに、ぜんぶみつけよう！"],
+  meanings:"ことばのいみ", meaningsHint:"ことばをみつけると、いみがわかるよ！", wordsFind:"ことばをさがそう", wordsFound:"「{w}」をみつけた！", wordsWin:"ぜんぶみつけたよ！", wordsCount:"みつけたことば：{m}このうち{n}こ",
+  wordsHow:["もじのなかにかくれたことばをさがそう。", "さいしょのもじからさいごのもじまで、ゆびでなぞってね。ことばはよこかたてにならんでいるよ。", "じかんがなくなるまえに5つぜんぶみつけて、ことばのいみもおぼえよう！"],
   timeUp:"じかんぎれ！", newRecord:"しんきろく！", squashed:"たたいたモグラ：{n}", moles:"モグラ", record:"きろく", squash:"ペシャッ！", boom:"ドカン！-10" }
 };
 
@@ -735,30 +742,103 @@ function moleEnd(){
    Score: 100 for each word found; finding them all adds 2 for each second left.
    ===================================================================== */
 const WS_N = 8, WS_COLORS = ["#ff7ac8", "#ffd93b", "#3ecf6e", "#3fa9ff", "#ff9a3c", "#a06bff"];
-const WS_FILL = {en:"ABCDEFGHIJKLMNOPQRSTUVWXYZ", pt:"ABCDEFGHIJLMNOPQRSTUVXZ", ja:"あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわ"};
+const WS_FILL = {en:"ABCDEFGHIJKLMNOPQRSTUVWXYZ", pt:"ABCDEFGHIJLMNOPQRSTUVXZ", ja:"あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわんがぎぐげござじずぜぞだでどばびぶべぼぱぴぷぺぽっゃゅょ"};
 // letters that must never line up by accident on a children's page
-const WS_BAD = ["ASS", "SEX", "FUK", "FUC", "FUX", "SHIT", "CUM", "TIT", "FAG", "DIK", "DIC", "COCK", "PISS", "POO", "PEE", "CU", "PUTA", "MERDA", "FODA", "COCO", "XIXI", "あほ", "しね", "くそ", "しり", "ちち", "えろ", "おなら", "ころす"];
+const WS_BAD = {en:["ASS", "SEX", "FUK", "FUC", "FUX", "SHIT", "CUM", "TIT", "FAG", "DIK", "DIC", "COCK", "PISS", "POO", "PEE", "BUM", "NIG", "HELL", "DAMN", "BOOB", "SUCK", "KKK"],
+  pt:["CU", "PUTA", "MERDA", "FODA", "COCO", "XIXI", "PILA", "RABO", "SEXO", "PORRA", "BOSTA"],
+  ja:["あほ", "しね", "くそ", "しり", "ちち", "えろ", "おなら", "ころす", "ばか", "うんこ", "うんち", "ちんこ", "まんこ", "はげ", "でぶ", "ぶす", "ぼけ", "かす", "くず"]};
+/* The word bank for Word Search: everyday words with short meanings written for young readers.
+   English and Portuguese words use plain A to Z (no accents); Japanese words are in hiragana. */
+const WORDS = {
+en:[
+["TABLE","furniture with a flat top and legs"],["CHAIR","a seat for one person, with a back"],["MOSS","a soft green plant that grows on damp stones"],["PEN","a tool for writing with ink"],
+["CAT","a small furry pet that purrs"],["DOG","a pet that barks and wags its tail"],["BOOK","pages of words and pictures to read"],["DOOR","you open it to go into a room"],
+["WINDOW","glass in a wall that lets light in"],["SUN","the star that gives us light and heat"],["MOON","it shines in the sky at night"],["RAIN","drops of water that fall from clouds"],
+["SNOW","soft white flakes that fall when it is cold"],["FLOWER","the colourful part of a plant"],["RIVER","a long stream of water that flows to the sea"],["OCEAN","a very big sea"],
+["FISH","an animal that lives and swims in water"],["HOUSE","a building where people live"],["SCHOOL","a place where children go to learn"],["MILK","a white drink that comes from cows"],
+["CHEESE","a food made from milk"],["BREAD","a food baked from flour"],["SHOE","you wear it on your foot"],["KEY","a small metal thing that opens a lock"],
+["BRIDGE","it lets you cross over a river or a road"],["BOAT","it carries people across water"],["TRAIN","it runs on rails and pulls carriages"],["STAR","a tiny light in the night sky"],
+["CLOUD","white or grey fluff floating in the sky"],["WIND","air that moves and blows"],["LEAF","a flat green part of a plant"],["STONE","a small piece of rock"],
+["SAND","tiny grains you find on a beach"],["BEACH","the sandy land beside the sea"],["FOREST","a place with lots and lots of trees"],["HORSE","a big animal that people ride"],
+["COW","a farm animal that gives milk"],["PIG","a pink farm animal with a curly tail"],["DUCK","a bird that swims and says quack"],["BEAR","a big furry animal that loves honey"],
+["WOLF","a wild animal like a big dog"],["FOX","a wild animal with a bushy red tail"],["RABBIT","a small animal with long ears"],["TIGER","a big wild cat with stripes"],
+["MONKEY","an animal that climbs and swings in trees"],["BEE","an insect that makes honey"],["ANT","a tiny insect that lives in a big group"],["SPIDER","a small creature with eight legs"],
+["MAP","a drawing that shows where places are"],["CLOCK","it shows what time it is"],["MIRROR","glass where you can see yourself"],["PLATE","a flat dish for your food"],
+["FORK","you use it to pick up food"],["BED","you sleep on it at night"],["HAT","you wear it on your head"],["GLOVE","it keeps your hand warm"],
+["RING","a small circle you wear on a finger"],["BELL","it rings when you shake it"],["DRUM","an instrument you hit to make a beat"],["NEST","a home that a bird builds"],
+["EGG","a chick hatches from it"],["HONEY","sweet sticky food made by bees"],["APPLE","a round crunchy fruit"],["BANANA","a long yellow fruit"],
+["CARROT","an orange vegetable that grows underground"],["GARDEN","a place where flowers and plants grow"],["CANDLE","wax with a string that you light"],["PENCIL","a tool for writing and drawing"],
+["KITE","it flies in the wind on a long string"],["ROCKET","it blasts off into space"],["CASTLE","a big strong building where kings lived"],["DRAGON","a make-believe animal that breathes fire"],
+["PIRATE","a sailor who hunts for treasure"],["ISLAND","land with water all around it"],["JUNGLE","a hot forest thick with plants"],["PLANET","a big round world in space, like Earth"]],
+pt:[
+["MESA","móvel com tampo e pernas"],["CADEIRA","assento com costas para uma pessoa"],["MUSGO","planta verde e macia que cresce nas pedras húmidas"],["CANETA","serve para escrever com tinta"],
+["GATO","animal de estimação que ronrona"],["LIVRO","folhas com palavras e imagens para ler"],["PORTA","abre-se para entrar numa sala"],["JANELA","vidro na parede que deixa entrar a luz"],
+["SOL","a estrela que nos dá luz e calor"],["LUA","brilha no céu à noite"],["CHUVA","gotas de água que caem das nuvens"],["NEVE","flocos brancos que caem quando está frio"],
+["FLOR","a parte colorida de uma planta"],["RIO","água que corre até ao mar"],["MAR","muita, muita água salgada"],["PEIXE","animal que vive e nada na água"],
+["CASA","edifício onde as pessoas vivem"],["ESCOLA","lugar onde as crianças aprendem"],["LEITE","bebida branca que vem das vacas"],["QUEIJO","alimento feito de leite"],
+["SAPATO","calça-se no pé"],["CHAVE","abre uma fechadura"],["PONTE","serve para atravessar um rio"],["BARCO","leva pessoas pela água"],
+["COMBOIO","anda sobre carris e puxa carruagens"],["ESTRELA","pontinho de luz no céu à noite"],["NUVEM","parece algodão a flutuar no céu"],["VENTO","ar que se move e sopra"],
+["FOLHA","parte verde e plana de uma planta"],["PEDRA","um pedaço de rocha"],["AREIA","grãozinhos que há na praia"],["PRAIA","terra com areia junto ao mar"],
+["CAVALO","animal grande que se pode montar"],["VACA","animal da quinta que dá leite"],["PORCO","animal cor-de-rosa com a cauda enrolada"],["PATO","ave que nada e faz quá-quá"],
+["URSO","animal grande e peludo que adora mel"],["LOBO","animal selvagem parecido com um cão grande"],["RAPOSA","animal selvagem de cauda ruiva e farfalhuda"],["COELHO","animal pequeno de orelhas compridas"],
+["TIGRE","grande felino com riscas"],["MACACO","animal que trepa às árvores"],["ABELHA","inseto que faz mel"],["FORMIGA","inseto pequenino que vive em grupo"],
+["ARANHA","bichinho com oito patas"],["MAPA","desenho que mostra onde ficam os lugares"],["ESPELHO","vidro onde te podes ver"],["PRATO","onde se põe a comida"],
+["GARFO","serve para espetar a comida"],["CAMA","onde dormes à noite"],["LUVA","aquece a mão"],["ANEL","usa-se no dedo"],
+["SINO","toca quando o abanas"],["TAMBOR","instrumento em que se bate"],["NINHO","casa que os pássaros constroem"],["MEL","doce pegajoso feito pelas abelhas"],
+["BANANA","fruta comprida e amarela"],["CENOURA","legume cor de laranja que cresce na terra"],["JARDIM","lugar onde crescem flores e plantas"],["VELA","cera com um pavio que se acende"],
+["FOGUETE","sobe a toda a velocidade até ao espaço"],["CASTELO","edifício grande e forte onde viviam reis"],["PIRATA","marinheiro que procura tesouros"],["ILHA","terra rodeada de água"],
+["SELVA","floresta quente e cheia de plantas"],["PLANETA","um mundo redondo no espaço, como a Terra"],["BOLA","é redonda e serve para jogar"],["BOLO","doce que se come nos aniversários"],
+["COPO","serve para beber"]],
+ja:[
+["つくえ","べんきょうをするときにつかうだい"],["いす","すわるためのかぐ"],["こけ","しめったいしやきにはえる、みどりのしょくぶつ"],["えんぴつ","じやえをかくどうぐ"],
+["ねこ","にゃあとなく、かわいいどうぶつ"],["いぬ","わんとなく、ひとのともだち"],["ほん","よんでたのしむ、かみのたば"],["まど","ひかりやかぜをいれるところ"],
+["たいよう","そらでかがやく、あたたかいほし"],["つき","よるのそらにひかる、まるいもの"],["あめ","くもからふってくるみず"],["ゆき","さむいひにふる、しろいつぶ"],
+["はな","くさやきにさく、きれいなもの"],["かわ","うみへながれていくみず"],["うみ","しおからいみずがいっぱいのところ"],["さかな","みずのなかをおよぐいきもの"],
+["いえ","ひとがすむたてもの"],["がっこう","べんきょうをしにいくところ"],["くつ","あしにはくもの"],["かぎ","とびらをあけたりしめたりするどうぐ"],
+["はし","かわをわたるためのみち"],["ふね","みずのうえをすすむのりもの"],["でんしゃ","せんろのうえをはしるのりもの"],["ほし","よるのそらにひかる、ちいさなひかり"],
+["くも","そらにうかぶ、しろいふわふわ"],["かぜ","うごいているくうき"],["はっぱ","きやくさの、みどりのぶぶん"],["いし","かたくてちいさないわ"],
+["すな","はまべにある、ちいさなつぶ"],["やま","たかくもりあがったとち"],["もり","きがたくさんはえているところ"],["うま","ひとをのせてはしるどうぶつ"],
+["うし","ぎゅうにゅうをくれるどうぶつ"],["ぶた","はながまるい、ももいろのどうぶつ"],["あひる","みずにうかんで、があがあとなくとり"],["くま","おおきくて、けがふさふさのどうぶつ"],
+["きつね","しっぽがふさふさのどうぶつ"],["うさぎ","みみがながい、ちいさなどうぶつ"],["とら","しまもようの、おおきなねこのなかま"],["さる","きのぼりがとくいなどうぶつ"],
+["はち","はちみつをつくるむし"],["あり","ちいさくて、はたらきもののむし"],["ちず","ばしょがわかるえ"],["とけい","じかんをおしえてくれるもの"],
+["かがみ","じぶんのすがたがうつるもの"],["さら","たべものをのせるもの"],["ふとん","ねるときにつかうもの"],["ぼうし","あたまにかぶるもの"],
+["てぶくろ","てをあたためるもの"],["ゆびわ","ゆびにはめるわっか"],["すず","ふると、ちりんとなるもの"],["たいこ","たたいておとをだすがっき"],
+["たまご","ひよこがうまれてくるもの"],["りんご","あかくてまるいくだもの"],["みかん","だいだいいろの、あまいくだもの"],["にんじん","つちのなかでそだつ、だいだいいろのやさい"],
+["にわ","はなやきをうえるところ"],["しろ","むかし、おとのさまがすんだたてもの"],["しま","まわりがうみのとち"]]
+};
 const ws = {};
+// five words at random; never two where one hides inside the other (ANT and PLANET, say)
+function wsPick(){
+  const pool = (WORDS[S.lang] || WORDS.en).slice(), out = [], back = w => Array.from(w).reverse().join("");
+  for(let i = pool.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const clash = (a, b) => a.includes(b) || b.includes(a) || a.includes(back(b)) || b.includes(back(a));
+  for(const e of pool){ if(out.length === 5) break; if(!out.some(o => clash(o[0], e[0]))) out.push(e); }
+  return out;
+}
 function wsMake(){
-  const list = t("wordList"), fill = Array.from(WS_FILL[S.lang] || WS_FILL.en);
+  const list = wsPick(), fill = Array.from(WS_FILL[S.lang] || WS_FILL.en), bad = WS_BAD[S.lang] || WS_BAD.en;
   let last = null;
-  for(let attempt = 0; attempt < 120; attempt++){
-    const g = Array.from({length:WS_N}, () => Array(WS_N).fill("")), placed = [];
-    for(const w of list){
+  for(let attempt = 0; attempt < 300; attempt++){
+    const g = Array.from({length:WS_N}, () => Array(WS_N).fill("")), own = Array.from({length:WS_N}, () => Array(WS_N).fill(-1)), placed = [];
+    for(const [w, d] of list){
       const chars = Array.from(w);
       for(let k = 0; k < 300; k++){
         const down = Math.random() < .5, y = Math.floor(Math.random()*(WS_N - (down ? chars.length-1 : 0))), x = Math.floor(Math.random()*(WS_N - (down ? 0 : chars.length-1)));
         const cells = chars.map((ch, i) => [y + (down ? i : 0), x + (down ? 0 : i)]);
-        if(cells.every(([cy, cx]) => !g[cy][cx])){ cells.forEach(([cy, cx], i) => { g[cy][cx] = chars[i]; }); placed.push({word:w, cells, found:false}); break; }
+        if(cells.every(([cy, cx]) => !g[cy][cx])){ cells.forEach(([cy, cx], i) => { g[cy][cx] = chars[i]; own[cy][cx] = placed.length; }); placed.push({word:w, def:d, cells, found:false}); break; }
       }
     }
     if(placed.length < list.length) continue;
     for(let y = 0; y < WS_N; y++) for(let x = 0; x < WS_N; x++) if(!g[y][x]) g[y][x] = fill[Math.floor(Math.random()*fill.length)];
     last = {g, placed};
-    const lines = []; for(let i = 0; i < WS_N; i++){ lines.push(g[i].join("")); lines.push(g.map(r => r[i]).join("")); }
-    const both = lines.concat(lines.map(l => Array.from(l).reverse().join("")));
-    const count = w => both.reduce((n, l) => n + l.split(w).length - 1, 0);
-    if(list.every(w => count(w) === 1) && !WS_BAD.some(b => count(b) > 0)) return last;   // each word once, nothing rude
+    // read every row and column both ways: each word must be there exactly once, and nothing rude may appear
+    // (a rude run of letters is only allowed when it sits wholly inside one chosen word)
+    const lines = []; for(let i = 0; i < WS_N; i++){ lines.push(g[i].map((ch, x) => [i, x])); lines.push(g.map((r, y) => [y, i])); }
+    const all = lines.concat(lines.map(l => l.slice().reverse()));
+    const occ = target => { const n = Array.from(target).length, res = []; for(const l of all){ const chars = l.map(([y, x]) => g[y][x]); for(let i = 0; i + n <= chars.length; i++) if(chars.slice(i, i+n).join("") === target) res.push(l.slice(i, i+n)); } return res; };
+    if(!placed.every(p => occ(p.word).length === 1)) continue;
+    if(bad.some(b => occ(b).some(cells => { const o = own[cells[0][0]][cells[0][1]]; return o < 0 || !cells.every(([y, x]) => own[y][x] === o); }))) continue;
+    return last;
   }
   return last;
 }
@@ -779,6 +859,8 @@ function wsTry(cells){
   const p = ws.placed[i]; p.found = true; ws.found++;
   p.cells.forEach(([y, x]) => { wsCell(y, x).style.background = WS_COLORS[i % WS_COLORS.length]; });
   const li = $("ws-list").children[i]; li.classList.add("done"); li.style.background = WS_COLORS[i % WS_COLORS.length];
+  const d = document.createElement("li"), b = document.createElement("b"); b.textContent = p.word; b.style.background = WS_COLORS[i % WS_COLORS.length];
+  d.appendChild(b); d.appendChild(document.createTextNode(p.def)); $("ws-defs").prepend(d); $("ws-hint").hidden = true; $("ws-mean").scrollTop = 0;
   beep("good"); toast(t("wordsFound", {w:p.word}));
   if(ws.found === ws.placed.length) wsEnd(true);
 }
@@ -789,7 +871,8 @@ function wsTap(c){   // tap the first letter, then the last
 }
 function wsAt(e){ const el = document.elementFromPoint(e.clientX, e.clientY), c = el && el.closest ? el.closest(".ws-c") : null; return c ? [+c.dataset.y, +c.dataset.x] : null; }
 function wsEnd(won){
-  endGame({won, title:t(won ? "wordsWin" : "timeUp"), text:t("wordsCount", {n:ws.found, m:ws.placed.length}), big:won ? "" : "⏰", score:ws.found*100 + (won ? Math.ceil(Math.max(0, ws.time))*2 : 0)});
+  endGame({won, title:t(won ? "wordsWin" : "timeUp"), text:t("wordsCount", {n:ws.found, m:ws.placed.length}), big:won ? "" : "⏰", score:ws.found*100 + (won ? Math.ceil(Math.max(0, ws.time))*2 : 0),
+    list:ws.placed.filter(p => p.found).map(p => p.word + ": " + p.def), delay:won ? 2000 : 550});
 }
 const words = {
   key:"words", pad:"", dom:"wsearch", icon:"🔎",
@@ -798,10 +881,11 @@ const words = {
     const grid = $("ws-grid"); grid.innerHTML = "";
     for(let y = 0; y < WS_N; y++) for(let x = 0; x < WS_N; x++){ const b = document.createElement("button"); b.className = "ws-c"; b.dataset.y = y; b.dataset.x = x; b.textContent = ws.g[y][x]; grid.appendChild(b); }
     const ul = $("ws-list"); ul.innerHTML = ""; ws.placed.forEach(p => { const li = document.createElement("li"); li.textContent = p.word; ul.appendChild(li); });
+    $("ws-defs").innerHTML = ""; $("ws-hint").hidden = false;
     $("ws-hero").textContent = HEROES[S.hero]; words.layout();
   },
   layout(){   // the grid is as big as the board allows
-    const r = $("board").getBoundingClientRect(), size = Math.max(180, Math.min(r.width - 26, r.height - 190, 480)), grid = $("ws-grid");
+    const r = $("board").getBoundingClientRect(), size = Math.max(180, Math.min(r.width - 26, r.height - 270, 480)), grid = $("ws-grid");
     grid.style.width = size + "px"; grid.style.fontSize = Math.round(size / WS_N * .56) + "px";
   },
   hud(){ const s = Math.max(0, Math.ceil(ws.time)); return "⏱ "+Math.floor(s/60)+":"+String(s%60).padStart(2, "0")+"  🔎 "+ws.found+"/"+ws.placed.length; },
@@ -854,7 +938,7 @@ function setStars(n){ stars = n; document.querySelectorAll("#stars button").forE
 function showOver(o){
   $("o-big").textContent = o.big; $("o-title").textContent = o.title; $("o-text").textContent = o.text||""; $("o-text").hidden = !o.text;
   $("o-score").hidden = o.score === undefined; if(o.score !== undefined) $("o-score").textContent = t("score", {n:o.score}); $("o-best").hidden = !(o.best && o.score > 0);
-  const how = $("o-how"); how.innerHTML = ""; (o.how||[]).forEach(line => { const li = document.createElement("li"); li.textContent = line; how.appendChild(li); }); how.hidden = !o.how;
+  const how = $("o-how"); how.innerHTML = ""; (o.how||[]).forEach(line => { const li = document.createElement("li"); li.textContent = line; how.appendChild(li); }); how.hidden = !o.how; how.classList.toggle("small", !!o.small);
   const n = triesLeft(curId); $("o-tries").textContent = n > 0 ? t("triesLeft", n) : t("noTries");
   $("o-play").hidden = n <= 0; $("o-play").textContent = t(o.again ? "again" : "play");
   const ask = (o.again || n <= 0) && !hasRated(curId);   // ask after a game, or when the tries are used up
@@ -877,7 +961,7 @@ function play(){
 function endGame(o){
   if(!running) return; running = false; if(o.won) beep("win");
   const id = curId, best = o.score > Store.best(id); if(o.score > 0) Store.addScore(id, o.score);
-  setTimeout(() => { if(cur && curId === id) showOver({big:o.big || (o.won ? "🎉" : "😵"), title:o.title, text:o.text, score:o.score, best, again:true}); }, 550);
+  setTimeout(() => { if(cur && curId === id) showOver({big:o.big || (o.won ? "🎉" : "😵"), title:o.title, text:o.text, score:o.score, best, again:true, how:o.list && o.list.length ? o.list : null, small:true}); }, o.delay || 550);
 }
 function frame(now){
   const dt = Math.min((now-last)/1000, 1/30); last = now;

@@ -37,7 +37,7 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 - **Maze:** 3 lives. One of three levers opens the first door and a wrong lever costs a life. Poison apples cost a life, a heart gives one back, a second lever opens the last door.
 - **Leaf Jump:** 3 lives. Normal leaves may hold a coin, fast leaves slide, sting leaves cost a life, golden leaves give a life, falling costs a life. Reach the top to win.
 - **Squash the Mole:** 8 holes, moles pop up and go back in, getting faster over time.
-- **Word Search:** an 8 by 8 grid hides four words (table, chair, moss, pen, translated for each language; Japanese uses a hiragana grid). Words go across or down, never backwards. Slide from the first letter to the last, or tap the first and then the last. A new layout is made for every try, each word appears exactly once, and a short blocklist keeps rude words from forming by accident. The words live in `wordList` in the `T` object.
+- **Word Search:** an 8 by 8 grid hides five words picked at random from a built-in bank of everyday words (about 60 to 75 per language; Japanese uses a hiragana grid). Each word has a short meaning written for young readers, shown in a "What the words mean" section once the word is found, and listed again on the end card. Words go across or down, never backwards. Slide from the first letter to the last, or tap the first and then the last. A new puzzle is made for every try: each word appears exactly once, two words where one hides inside the other are never picked together, and a blocklist per language keeps rude words from forming by accident. The bank is the `WORDS` object in the script; English and Portuguese entries must be plain A to Z, and no word may be a palindrome.
 
 ## Shared storage
 
