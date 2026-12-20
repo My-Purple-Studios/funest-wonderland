@@ -1,6 +1,6 @@
 # Funest Wonderland
 
-Four free kids' games (Maze, Leaf Jump, Squash the Mole, Word Search) with a start page, a printable flyer, and a shared leaderboard. The games, the look and the name were designed by a young game maker from hand-drawn sketches.
+Five free kids' games (Maze, Leaf Jump, Squash the Mole, Word Search, Question & Answer) with a start page, a printable flyer, and a shared leaderboard. The games, the look and the name were designed by a young game maker from hand-drawn sketches.
 
 Live site: https://my-purple-studios.github.io/funest-wonderland/
 
@@ -8,7 +8,7 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole site in one file: start page, name form, the four games, leaderboard, and the two fonts embedded. GitHub Pages serves it from the `main` branch. |
+| `index.html` | The whole site in one file: start page, name form, the five games, leaderboard, and the two fonts embedded. GitHub Pages serves it from the `main` branch. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 | `sheet/Code.gs` | The Google Apps Script that stores players, scores and ratings in a Google Sheet and returns the top 10. |
 | `flyer/flyer.pdf` | The A4 flyer, ready to print. Its QR code opens the live site. |
@@ -23,7 +23,7 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 - **Tries.** 3 per game, per player, per day (local date). Kept in `localStorage`.
 - **Ratings.** After a game ends, or when tries run out, the player is asked for 1 to 5 stars and an optional comment, once per game per day.
 - **Languages.** English, European Portuguese and Japanese (mostly kana, for young readers). All text is in the `T` object near the top of the script; every key must exist in all three languages. The first visit follows the browser language.
-- **Routing.** `#maze`, `#leaf-jump`, `#squash-the-mole`, `#word-search`, `#leaderboard`; anything else is the start page.
+- **Routing.** `#maze`, `#leaf-jump`, `#squash-the-mole`, `#word-search`, `#quiz`, `#leaderboard`; anything else is the start page.
 
 ### Scoring
 
@@ -31,6 +31,7 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 - **Leaf Jump:** 10 for each coin and up to 100 for height. Reaching the top adds 200, plus 50 for each life left.
 - **Squash the Mole:** 1 for each mole squashed in the 1:30 time limit. Clock moles add 5 seconds, bombs take 10.
 - **Word Search:** 100 for each word found. Finding them all adds 2 for each second left of the 2:00 time limit.
+- **Question & Answer:** 100 for each right answer, plus 20 more for every right answer in a row before it.
 
 ### Game rules, from the sketches
 
@@ -38,6 +39,8 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 - **Leaf Jump:** 3 lives. Normal leaves may hold a coin, fast leaves slide, sting leaves cost a life, golden leaves give a life, falling costs a life. Reach the top to win.
 - **Squash the Mole:** 8 holes, moles pop up and go back in, getting faster over time.
 - **Word Search:** an 8 by 8 grid hides five words picked at random from a built-in bank of everyday words (about 60 to 75 per language; Japanese uses a hiragana grid). Each word has a short meaning written for young readers, shown in a "What the words mean" section once the word is found, and listed again on the end card. Words go across or down, never backwards. Slide from the first letter to the last, or tap the first and then the last. A new puzzle is made for every try: each word appears exactly once, two words where one hides inside the other are never picked together, and a blocklist per language keeps rude words from forming by accident. The bank is the `WORDS` object in the script; English and Portuguese entries must be plain A to Z, and no word may be a palindrome.
+
+- **Question & Answer:** a quiz of 10 questions, each with three numbered answers in a shuffled order. A right answer turns green with confetti and a jumping hero; a wrong one turns red and shakes, and the right answer is shown either way on an "A:" line. Questions come from the `QUIZ` bank in the script (64 questions in three levels, each written in all three languages with the right answer first). The mix follows the player's age when they gave one: up to 7 gets mostly level 1, 8 to 10 and unknown ages get a spread, 11 and over get more level 3. Questions are not repeated on the same day while fresh ones are left. Keys 1, 2 and 3 also pick an answer.
 
 ## Shared storage
 
