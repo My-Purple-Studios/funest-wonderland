@@ -73,15 +73,16 @@ html[lang="ja"] :is(h2,h3,strong,.go,.pop,.tab,.rk,.sc){font-weight:800}
 .hero[aria-pressed="true"]{background:var(--yellow);transform:translateY(-5px) rotate(-2deg)}
 .hero::after{content:attr(data-my);font-size:14px;line-height:1.3;max-width:100%;text-align:center;background:var(--ink);color:var(--paper);padding:0 7px;border-radius:99px;visibility:hidden}
 .hero[aria-pressed="true"]::after{visibility:visible}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .mode{padding:14px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:transform .12s}
 .mode:hover{transform:translateY(-4px) rotate(-1deg)}
-.mode:nth-child(1){background:var(--pink)}.mode:nth-child(2){background:var(--green)}.mode:nth-child(3){background:var(--orange)}
+.mode:nth-child(1){background:var(--pink)}.mode:nth-child(2){background:var(--green)}.mode:nth-child(3){background:var(--orange)}.mode:nth-child(4){background:var(--blue)}
 .mode svg{width:100%;max-width:170px;height:120px;background:var(--paper);border:3px solid var(--ink);border-radius:14px}
 .mode div{display:flex;flex-direction:column;gap:8px;align-items:center}
 .mode strong{font-family:var(--display);font-weight:400;font-size:28px;line-height:1}
 .tries{background:var(--paper);border:3px solid var(--ink);border-radius:99px;padding:0 14px;font-size:20px}
 .lbgo{align-self:center;background:var(--yellow);padding:8px 26px;font-family:var(--display);font-size:24px;min-height:52px}
+@media (max-width:860px){.modes{grid-template-columns:repeat(2,1fr);gap:16px}}
 @media (max-width:640px){.modes{grid-template-columns:1fr}.mode{flex-direction:row;text-align:left;gap:14px}.mode svg{width:110px;height:84px;flex:none}.mode div{gap:6px;align-items:flex-start}.hero b{font-size:36px}.hero{font-size:17px}.hero::after{font-size:12px}html[lang="ja"] .hero{font-size:14px}.heroes{gap:8px}}
 @media (max-width:380px){html[lang="ja"] .hero{font-size:12px}}
 </style>
@@ -117,6 +118,10 @@ html[lang="ja"] :is(h2,h3,strong,.go,.pop,.tab,.rk,.sc){font-weight:800}
       <button class="mode ink" data-game="mole">
         <svg viewBox="0 0 170 120" aria-hidden="true"><rect x="0" y="84" width="170" height="36" fill="#7ed957"/><ellipse cx="85" cy="92" rx="52" ry="14" fill="#4a3324" stroke="#1d1a2f" stroke-width="3"/><svg x="45" y="14" width="80" height="80" viewBox="0 0 100 100"><use href="#mole"/></svg><path d="M33 92a52 14 0 0 0 104 0v8H33z" fill="#b98a5a" stroke="#1d1a2f" stroke-width="3"/></svg>
         <div><strong data-t="mole">Squash the Mole</strong><span class="tries" data-tries="mole">3 tries</span></div>
+      </button>
+      <button class="mode ink" data-game="words">
+        <svg viewBox="0 0 170 120" aria-hidden="true"><g font-family="Bagel Fat One, Arial Rounded MT Bold, sans-serif" font-size="20" text-anchor="middle" fill="#1d1a2f"><rect x="23" y="45" width="94" height="30" rx="15" fill="#ff7ac8" stroke="#1d1a2f" stroke-width="3"/><text x="38" y="33">Q</text><text x="70" y="33">M</text><text x="102" y="33">R</text><text x="134" y="33">A</text><text x="38" y="67">P</text><text x="70" y="67">E</text><text x="102" y="67">N</text><text x="134" y="67">S</text><text x="38" y="101">K</text><text x="70" y="101">T</text><text x="102" y="101">U</text><text x="134" y="101">V</text></g></svg>
+        <div><strong data-t="words">Word Search</strong><span class="tries" data-tries="words">3 tries</span></div>
       </button>
     </div>
     <button class="lbgo ink" id="lb-open">🏆 <span data-t="leaderboard">Leaderboard</span></button>
@@ -160,8 +165,8 @@ html[lang="ja"] :is(h2,h3,strong,.go,.pop,.tab,.rk,.sc){font-weight:800}
 .lbhead{width:100%;max-width:560px;display:flex;align-items:center;gap:12px}
 .lbhead h2{font-family:var(--display);font-weight:400;font-size:32px;margin:0}
 .pill{background:var(--yellow);border:3px solid var(--ink);border-radius:99px;padding:2px 14px;font-size:20px;min-height:44px}
-.tabs{display:flex;gap:8px;width:100%;max-width:560px}
-.tab{flex:1 1 0;min-width:0;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px 6px;min-height:52px;font-size:18px;line-height:1.1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:560px}
+.tab{flex:1 1 40%;min-width:0;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px 6px;min-height:52px;font-size:18px;line-height:1.1}
 .tab[aria-selected="true"]{background:var(--yellow);box-shadow:3px 4px 0 var(--ink)}
 #lb-list{list-style:none;margin:0;padding:12px;width:100%;max-width:560px;background:var(--paper);display:flex;flex-direction:column;gap:4px}
 #lb-list li{display:grid;grid-template-columns:34px 34px 1fr auto;align-items:center;gap:8px;font-size:22px;padding:4px 8px;border-radius:10px}
@@ -177,6 +182,7 @@ html[lang="ja"] :is(h2,h3,strong,.go,.pop,.tab,.rk,.sc){font-weight:800}
     <button class="tab" role="tab" data-lb="maze" aria-selected="true" data-t="maze">Maze</button>
     <button class="tab" role="tab" data-lb="leaf" aria-selected="false" data-t="leaf">Leaf Jump</button>
     <button class="tab" role="tab" data-lb="mole" aria-selected="false" data-t="mole">Squash the Mole</button>
+    <button class="tab" role="tab" data-lb="words" aria-selected="false" data-t="words">Word Search</button>
   </div>
   <ol id="lb-list" class="ink" hidden></ol>
   <p id="lb-empty" data-t="lbEmpty">No scores yet. Be the first!</p>
@@ -219,6 +225,17 @@ html[lang="ja"] :is(h2,h3,strong,.go,.pop,.tab,.rk,.sc){font-weight:800}
 .stars button.on{color:var(--yellow)}
 .rate textarea{font-size:19px;resize:none}
 @media (max-height:720px){#over .card{gap:6px;padding:12px 16px 16px}#over .card .big{font-size:40px}#over .card h3{font-size:28px}#over .card p,#over .card ol{font-size:18px}#over .go{font-size:22px;padding:4px 26px}#o-score{font-size:22px}#over .card .big{font-size:34px}.stars button{width:44px;height:42px;font-size:34px}.rate textarea{height:46px;padding:6px 10px}.rate{gap:4px;padding-top:6px}}
+/* word search */
+#wsearch{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;background:var(--paper)}
+.ws-find{margin:0;font-family:var(--display);font-size:24px;line-height:1.1;text-align:center}
+#ws-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:300px;aspect-ratio:1;font-size:22px;touch-action:none}
+.ws-c{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0;font-family:var(--display);font-size:inherit;line-height:1;touch-action:none}
+.ws-c.sel{background:var(--yellow)}
+.ws-c.anchor{outline:4px solid var(--purple);outline-offset:-1px}
+#ws-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#ws-list li{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:0 14px;font-size:22px;line-height:1.5}
+#ws-list li.done{text-decoration:line-through;text-decoration-thickness:3px}
+html[lang="ja"] .ws-c{font-weight:800}
 /* squash the mole */
 #moles{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:4px;padding:10px;background:#7ed957}
 .hole{position:relative;background:none;border:0;padding:0;touch-action:manipulation}
@@ -248,6 +265,7 @@ html[lang="ja"] :is(h2,h3,strong,.go,.pop,.tab,.rk,.sc){font-weight:800}
     <div id="board" class="ink">
       <canvas id="cv"></canvas>
       <div id="moles" hidden></div>
+      <div id="wsearch" hidden><p class="ws-find"><span id="ws-hero">🐰</span> <span data-t="wordsFind">Find the words</span></p><div id="ws-grid"></div><ul id="ws-list"></ul></div>
       <div id="toast" role="status"></div>
     </div>
   </div>
@@ -288,7 +306,7 @@ html[lang="ja"] :is(h2,h3,strong,.go,.pop,.tab,.rk,.sc){font-weight:800}
 /* ---------- words in three languages ---------- */
 const T = {
 en:{ tag:"Play our free games!", pickHero:"Pick your hero", selectMode:"Select mode", myHero:"my hero",
-  bunny:"Bunny", ladybug:"Ladybug", kid:"Kid", unicorn:"Unicorn", maze:"Maze", leaf:"Leaf Jump", mole:"Squash the Mole",
+  bunny:"Bunny", ladybug:"Ladybug", kid:"Kid", unicorn:"Unicorn", maze:"Maze", leaf:"Leaf Jump", mole:"Squash the Mole", words:"Word Search",
   triesN:n => n === 1 ? "1 try" : n+" tries", leaderboard:"Leaderboard", hi:"Hi, {name}!", changePlayer:"Change player",
   welcome:"Welcome!", fName:"Your name", needed:"(needed)", fAge:"Your age", optional:"(if you want)", fFrom:"Where are you from?",
   nameErr:"Please type your name.", nick:"You can use a nickname. Ask a grown-up first! Your name and scores show on the leaderboard.", letsPlay:"Let's play!", cancel:"Cancel",
@@ -304,9 +322,11 @@ en:{ tag:"Play our free games!", pickHero:"Pick your hero", selectMode:"Select m
   sting:"Ouch, a sting leaf! You lose 1 life.", special:"Special leaf! 1 more life.", fell:"You fell! You lose 1 life.", boomT:"It exploded! Less time.",
   noLives:"No lives left", mazeWin:"You did it!", mazeWinT:"You went through the whole maze!", mazeLose:"The maze got you this time.",
   leafWin:"You reached the top!", coins:"Coins: {n}", leafLose:"Coins: {n}. Try to reach the top!",
+  wordList:["TABLE", "CHAIR", "MOSS", "PEN"], wordsFind:"Find the words", wordsFound:"You found {w}!", wordsWin:"You found them all!", wordsCount:"Words found: {n} of {m}",
+  wordsHow:["Find the hidden words in the letters.", "Slide your finger from the first letter to the last. Words go across or down.", "Find them all before the time runs out!"],
   timeUp:"Time is up!", newRecord:"New record!", squashed:"Moles squashed: {n}", moles:"Moles", record:"Record", squash:"Squash!", boom:"BOOM! -10" },
 pt:{ tag:"Joga os nossos jogos grátis!", pickHero:"Escolhe o teu herói", selectMode:"Escolhe o modo", myHero:"o meu herói",
-  bunny:"Coelho", ladybug:"Joaninha", kid:"Criança", unicorn:"Unicórnio", maze:"Labirinto", leaf:"Salto das Folhas", mole:"Esmaga a Toupeira",
+  bunny:"Coelho", ladybug:"Joaninha", kid:"Criança", unicorn:"Unicórnio", maze:"Labirinto", leaf:"Salto das Folhas", mole:"Esmaga a Toupeira", words:"Sopa de Letras",
   triesN:n => n === 1 ? "1 tentativa" : n+" tentativas", leaderboard:"Classificação", hi:"Olá, {name}!", changePlayer:"Mudar de jogador",
   welcome:"Boas-vindas!", fName:"O teu nome", needed:"(obrigatório)", fAge:"A tua idade", optional:"(se quiseres)", fFrom:"De onde és?",
   nameErr:"Escreve o teu nome, por favor.", nick:"Podes usar uma alcunha. Pergunta primeiro a um adulto! O teu nome e os teus pontos aparecem na classificação.", letsPlay:"Vamos jogar!", cancel:"Cancelar",
@@ -322,9 +342,11 @@ pt:{ tag:"Joga os nossos jogos grátis!", pickHero:"Escolhe o teu herói", selec
   sting:"Ai, uma folha com picos! Perdes 1 vida.", special:"Folha especial! Mais 1 vida.", fell:"Caíste! Perdes 1 vida.", boomT:"Explodiu! Menos tempo.",
   noLives:"Ficaste sem vidas", mazeWin:"Conseguiste!", mazeWinT:"Atravessaste o labirinto todo!", mazeLose:"Desta vez o labirinto ganhou.",
   leafWin:"Chegaste ao topo!", coins:"Moedas: {n}", leafLose:"Moedas: {n}. Tenta chegar ao topo!",
+  wordList:["MESA", "CADEIRA", "MUSGO", "CANETA"], wordsFind:"Encontra as palavras", wordsFound:"Encontraste {w}!", wordsWin:"Encontraste todas!", wordsCount:"Palavras encontradas: {n} de {m}",
+  wordsHow:["Encontra as palavras escondidas nas letras.", "Desliza o dedo da primeira letra até à última. As palavras estão na horizontal ou na vertical.", "Encontra todas antes de o tempo acabar!"],
   timeUp:"Acabou o tempo!", newRecord:"Novo recorde!", squashed:"Toupeiras esmagadas: {n}", moles:"Toupeiras", record:"Recorde", squash:"Zás!", boom:"BUM! -10" },
 ja:{ tag:"むりょうゲームであそぼう！", pickHero:"ヒーローをえらぼう", selectMode:"モードをえらぼう", myHero:"マイヒーロー",
-  bunny:"うさぎ", ladybug:"てんとう虫", kid:"こども", unicorn:"ユニコーン", maze:"めいろ", leaf:"はっぱジャンプ", mole:"モグラたたき",
+  bunny:"うさぎ", ladybug:"てんとう虫", kid:"こども", unicorn:"ユニコーン", maze:"めいろ", leaf:"はっぱジャンプ", mole:"モグラたたき", words:"ことばさがし",
   triesN:n => n+"かい", leaderboard:"ランキング", hi:"こんにちは、{name}！", changePlayer:"プレイヤーをかえる",
   welcome:"ようこそ！", fName:"なまえ", needed:"（かならず）", fAge:"なんさい？", optional:"（かかなくてもOK）", fFrom:"どこからきたの？",
   nameErr:"なまえをいれてね。", nick:"ニックネームでもいいよ。おうちのひとにきいてね！なまえとスコアはランキングにでるよ。", letsPlay:"あそぼう！", cancel:"やめる",
@@ -340,6 +362,8 @@ ja:{ tag:"むりょうゲームであそぼう！", pickHero:"ヒーローをえ
   sting:"いたっ、トゲトゲはっぱ！ライフが1こへったよ。", special:"スペシャルはっぱ！ライフが1こふえたよ。", fell:"おちちゃった！ライフが1こへったよ。", boomT:"ばくはつ！じかんがへったよ。",
   noLives:"ライフがなくなった", mazeWin:"やったね！", mazeWinT:"めいろをクリアしたよ！", mazeLose:"こんかいはめいろのかち。",
   leafWin:"てっぺんについたよ！", coins:"コイン：{n}", leafLose:"コイン：{n}。てっぺんをめざそう！",
+  wordList:["つくえ", "いす", "こけ", "ぺん"], wordsFind:"ことばをさがそう", wordsFound:"「{w}」をみつけた！", wordsWin:"ぜんぶみつけたよ！", wordsCount:"みつけたことば：{m}このうち{n}こ",
+  wordsHow:["もじのなかにかくれたことばをさがそう。", "さいしょのもじからさいごのもじまで、ゆびでなぞってね。ことばはよこかたてにならんでいるよ。", "じかんがなくなるまえに、ぜんぶみつけよう！"],
   timeUp:"じかんぎれ！", newRecord:"しんきろく！", squashed:"たたいたモグラ：{n}", moles:"モグラ", record:"きろく", squash:"ペシャッ！", boom:"ドカン！-10" }
 };
 
@@ -370,7 +394,8 @@ const Store = {
     const fresh = sharedTop && Date.now() - sharedAt < 20000;
     return (fresh ? Promise.resolve(sharedTop) : fetch(SHARED_URL).then(r => r.json()).then(all => { sharedTop = all; sharedAt = Date.now(); return all; }))
       .then(all => {
-        const rows = (all[game] || []).map(r => ({key:String(r.name).trim().toLowerCase(), name:String(r.name), hero:String(r.hero), score:Number(r.score) || 0}));
+        if(!all[game]) return {rows:Store.local(game), shared:false};
+        const rows = all[game].map(r => ({key:String(r.name).trim().toLowerCase(), name:String(r.name), hero:String(r.hero), score:Number(r.score) || 0}));
         const mine = Store.best(game), i = rows.findIndex(r => r.key === pkey());
         if(S.player && mine > 0){ if(i < 0) rows.push({key:pkey(), name:S.player.name, hero:S.hero, score:mine}); else if(mine > rows[i].score) rows[i].score = mine; }
         return {rows:rows.sort((a, b) => b.score - a.score).slice(0, 10), shared:true};
@@ -651,7 +676,7 @@ function leafLose(){ endGame({won:false, title:t("noLives"), text:t("leafLose", 
 const mo = {};
 const MOLE_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mole"/></svg>';
 const mole = {
-  key:"mole", pad:"", dom:true,
+  key:"mole", pad:"", dom:"moles", icon:"🔨",
   init(){
     mo.time = 90; mo.count = 0; mo.best = Store.best("mole"); mo.el = 0; mo.next = .7; mo.holes = [];
     const box = $("moles"); box.innerHTML = "";
@@ -703,8 +728,89 @@ function moleEnd(){
   endGame({won:isNew, title:t(isNew ? "newRecord" : "timeUp"), text:t("squashed", {n:mo.count}), big:isNew ? "🏆" : "⏰", score:mo.count});
 }
 
+
+/* =====================================================================
+   GAME 4: WORD SEARCH   (find the words hidden in the letters, time limit 2:00)
+   Words go across or down, never backwards. Slide from the first letter to the last, or tap the first and then the last.
+   Score: 100 for each word found; finding them all adds 2 for each second left.
+   ===================================================================== */
+const WS_N = 8, WS_COLORS = ["#ff7ac8", "#ffd93b", "#3ecf6e", "#3fa9ff", "#ff9a3c", "#a06bff"];
+const WS_FILL = {en:"ABCDEFGHIJKLMNOPQRSTUVWXYZ", pt:"ABCDEFGHIJLMNOPQRSTUVXZ", ja:"あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわ"};
+// letters that must never line up by accident on a children's page
+const WS_BAD = ["ASS", "SEX", "FUK", "FUC", "FUX", "SHIT", "CUM", "TIT", "FAG", "DIK", "DIC", "COCK", "PISS", "POO", "PEE", "CU", "PUTA", "MERDA", "FODA", "COCO", "XIXI", "あほ", "しね", "くそ", "しり", "ちち", "えろ", "おなら", "ころす"];
+const ws = {};
+function wsMake(){
+  const list = t("wordList"), fill = Array.from(WS_FILL[S.lang] || WS_FILL.en);
+  let last = null;
+  for(let attempt = 0; attempt < 120; attempt++){
+    const g = Array.from({length:WS_N}, () => Array(WS_N).fill("")), placed = [];
+    for(const w of list){
+      const chars = Array.from(w);
+      for(let k = 0; k < 300; k++){
+        const down = Math.random() < .5, y = Math.floor(Math.random()*(WS_N - (down ? chars.length-1 : 0))), x = Math.floor(Math.random()*(WS_N - (down ? 0 : chars.length-1)));
+        const cells = chars.map((ch, i) => [y + (down ? i : 0), x + (down ? 0 : i)]);
+        if(cells.every(([cy, cx]) => !g[cy][cx])){ cells.forEach(([cy, cx], i) => { g[cy][cx] = chars[i]; }); placed.push({word:w, cells, found:false}); break; }
+      }
+    }
+    if(placed.length < list.length) continue;
+    for(let y = 0; y < WS_N; y++) for(let x = 0; x < WS_N; x++) if(!g[y][x]) g[y][x] = fill[Math.floor(Math.random()*fill.length)];
+    last = {g, placed};
+    const lines = []; for(let i = 0; i < WS_N; i++){ lines.push(g[i].join("")); lines.push(g.map(r => r[i]).join("")); }
+    const both = lines.concat(lines.map(l => Array.from(l).reverse().join("")));
+    const count = w => both.reduce((n, l) => n + l.split(w).length - 1, 0);
+    if(list.every(w => count(w) === 1) && !WS_BAD.some(b => count(b) > 0)) return last;   // each word once, nothing rude
+  }
+  return last;
+}
+const wsCell = (y, x) => $("ws-grid").children[y*WS_N + x];
+function wsPaint(){
+  const on = new Set((ws.sel || []).map(c => c.join()));
+  for(let y = 0; y < WS_N; y++) for(let x = 0; x < WS_N; x++){ const el = wsCell(y, x); el.classList.toggle("sel", on.has(y+","+x)); el.classList.toggle("anchor", !!ws.anchor && ws.anchor[0] === y && ws.anchor[1] === x); }
+}
+function wsLine(a, b){
+  if(!a || !b || (a[0] !== b[0] && a[1] !== b[1])) return null;
+  const n = Math.max(Math.abs(b[0]-a[0]), Math.abs(b[1]-a[1])), dy = Math.sign(b[0]-a[0]), dx = Math.sign(b[1]-a[1]);
+  return Array.from({length:n+1}, (_, i) => [a[0]+dy*i, a[1]+dx*i]);
+}
+function wsTry(cells){
+  const key = c => c.map(v => v.join()).join("|"), k1 = key(cells), k2 = key(cells.slice().reverse());
+  const i = ws.placed.findIndex(p => !p.found && (key(p.cells) === k1 || key(p.cells) === k2));
+  if(i < 0){ beep("step"); return; }
+  const p = ws.placed[i]; p.found = true; ws.found++;
+  p.cells.forEach(([y, x]) => { wsCell(y, x).style.background = WS_COLORS[i % WS_COLORS.length]; });
+  const li = $("ws-list").children[i]; li.classList.add("done"); li.style.background = WS_COLORS[i % WS_COLORS.length];
+  beep("good"); toast(t("wordsFound", {w:p.word}));
+  if(ws.found === ws.placed.length) wsEnd(true);
+}
+function wsTap(c){   // tap the first letter, then the last
+  if(!ws.anchor){ ws.anchor = c; return; }
+  const line = (ws.anchor[0] === c[0] && ws.anchor[1] === c[1]) ? null : wsLine(ws.anchor, c);
+  ws.anchor = null; if(line) wsTry(line);
+}
+function wsAt(e){ const el = document.elementFromPoint(e.clientX, e.clientY), c = el && el.closest ? el.closest(".ws-c") : null; return c ? [+c.dataset.y, +c.dataset.x] : null; }
+function wsEnd(won){
+  endGame({won, title:t(won ? "wordsWin" : "timeUp"), text:t("wordsCount", {n:ws.found, m:ws.placed.length}), big:won ? "" : "⏰", score:ws.found*100 + (won ? Math.ceil(Math.max(0, ws.time))*2 : 0)});
+}
+const words = {
+  key:"words", pad:"", dom:"wsearch", icon:"🔎",
+  init(){
+    const m = wsMake(); ws.g = m.g; ws.placed = m.placed; ws.time = 120; ws.found = 0; ws.anchor = null; ws.sel = null; ws.down = null;
+    const grid = $("ws-grid"); grid.innerHTML = "";
+    for(let y = 0; y < WS_N; y++) for(let x = 0; x < WS_N; x++){ const b = document.createElement("button"); b.className = "ws-c"; b.dataset.y = y; b.dataset.x = x; b.textContent = ws.g[y][x]; grid.appendChild(b); }
+    const ul = $("ws-list"); ul.innerHTML = ""; ws.placed.forEach(p => { const li = document.createElement("li"); li.textContent = p.word; ul.appendChild(li); });
+    $("ws-hero").textContent = HEROES[S.hero]; words.layout();
+  },
+  layout(){   // the grid is as big as the board allows
+    const r = $("board").getBoundingClientRect(), size = Math.max(180, Math.min(r.width - 26, r.height - 190, 480)), grid = $("ws-grid");
+    grid.style.width = size + "px"; grid.style.fontSize = Math.round(size / WS_N * .56) + "px";
+  },
+  hud(){ const s = Math.max(0, Math.ceil(ws.time)); return "⏱ "+Math.floor(s/60)+":"+String(s%60).padStart(2, "0")+"  🔎 "+ws.found+"/"+ws.placed.length; },
+  update(dt){ ws.time -= dt; if(ws.time <= 0){ ws.time = 0; wsEnd(false); } },
+  draw(){}
+};
+
 /* ---------- screens, tries, loop ---------- */
-const GAMES = {maze, leaf, mole}, HASH = {maze:"maze", leaf:"leaf-jump", mole:"squash-the-mole"};
+const GAMES = {maze, leaf, mole, words}, HASH = {maze:"maze", leaf:"leaf-jump", mole:"squash-the-mole", words:"word-search"};
 let lbGame = "maze";
 function applyLang(){
   document.documentElement.lang = {en:"en", pt:"pt-PT", ja:"ja"}[S.lang];
@@ -755,11 +861,11 @@ function showOver(o){
   $("rate").hidden = !ask; $("rate-thanks").hidden = true; if(ask){ setStars(0); $("rate-c").value = ""; }
   $("over").hidden = false; $("over").scrollTop = 0;
 }
-function intro(){ showOver({big: curId === "mole" ? "🔨" : HEROES[S.hero], title:t(cur.key), how:triesLeft(curId) > 0 ? t(cur.key+"How") : null}); }
+function intro(){ showOver({big: cur.icon || HEROES[S.hero], title:t(cur.key), how:triesLeft(curId) > 0 ? t(cur.key+"How") : null}); }
 function openGame(id){
   curId = id; cur = GAMES[id]; running = false; hudText = "";
   $("home").hidden = true; $("lb").hidden = true; $("game").hidden = false; document.documentElement.classList.add("playing"); $("gname").textContent = t(cur.key);
-  $("pad").className = cur.pad; $("cv").hidden = !!cur.dom; $("moles").hidden = !cur.dom;
+  $("pad").className = cur.pad; $("cv").hidden = !!cur.dom; ["moles", "wsearch"].forEach(id => { $(id).hidden = cur.dom !== id; });
   fit(); cur.init(); intro();
   cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame);
 }
@@ -815,7 +921,18 @@ $("rate-send").addEventListener("click", () => {
   markRated(curId); $("rate").hidden = true; $("rate-thanks").hidden = false;
 });
 addEventListener("hashchange", route);
-addEventListener("resize", () => { if(cur) fit(); });
+addEventListener("resize", () => { if(cur){ fit(); if(cur.layout) cur.layout(); } });
+// word search: slide across the letters, or tap the first and the last
+const wsGrid = $("ws-grid");
+wsGrid.addEventListener("pointerdown", e => { if(!running || curId !== "words") return; const c = wsAt(e); if(!c) return; e.preventDefault(); ws.down = c; ws.sel = [c]; wsPaint(); });
+wsGrid.addEventListener("pointermove", e => { if(!ws.down) return; const line = wsLine(ws.down, wsAt(e)); if(line){ ws.sel = line; wsPaint(); } });
+const wsUp = e => {
+  if(!ws.down) return; const sel = ws.sel || [ws.down], start = ws.down; ws.down = null; ws.sel = null;
+  if(e.type === "pointerup" && running){ if(sel.length > 1){ ws.anchor = null; wsTry(sel); } else wsTap(start); }
+  wsPaint();
+};
+["pointerup", "pointercancel"].forEach(ev => addEventListener(ev, wsUp));
+wsGrid.addEventListener("click", e => { if(e.detail !== 0 || !running) return; const b = e.target.closest(".ws-c"); if(b){ wsTap([+b.dataset.y, +b.dataset.x]); wsPaint(); } });
 $("game").addEventListener("contextmenu", e => e.preventDefault());
 
 const KEYS = {ArrowUp:"up", ArrowDown:"down", ArrowLeft:"left", ArrowRight:"right", w:"up", s:"down", a:"left", d:"right"};

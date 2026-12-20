@@ -1,6 +1,6 @@
 # Funest Wonderland
 
-Three free kids' games (Maze, Leaf Jump, Squash the Mole) with a start page, a printable flyer, and a shared leaderboard. The games, the look and the name were designed by a young game maker from hand-drawn sketches.
+Four free kids' games (Maze, Leaf Jump, Squash the Mole, Word Search) with a start page, a printable flyer, and a shared leaderboard. The games, the look and the name were designed by a young game maker from hand-drawn sketches.
 
 Live site: https://my-purple-studios.github.io/funest-wonderland/
 
@@ -8,7 +8,7 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole site in one file: start page, name form, the three games, leaderboard, and the two fonts embedded. GitHub Pages serves it from the `main` branch. |
+| `index.html` | The whole site in one file: start page, name form, the four games, leaderboard, and the two fonts embedded. GitHub Pages serves it from the `main` branch. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 | `sheet/Code.gs` | The Google Apps Script that stores players, scores and ratings in a Google Sheet and returns the top 10. |
 | `flyer/flyer.pdf` | The A4 flyer, ready to print. Its QR code opens the live site. |
@@ -23,19 +23,21 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 - **Tries.** 3 per game, per player, per day (local date). Kept in `localStorage`.
 - **Ratings.** After a game ends, or when tries run out, the player is asked for 1 to 5 stars and an optional comment, once per game per day.
 - **Languages.** English, European Portuguese and Japanese (mostly kana, for young readers). All text is in the `T` object near the top of the script; every key must exist in all three languages. The first visit follows the browser language.
-- **Routing.** `#maze`, `#leaf-jump`, `#squash-the-mole`, `#leaderboard`; anything else is the start page.
+- **Routing.** `#maze`, `#leaf-jump`, `#squash-the-mole`, `#word-search`, `#leaderboard`; anything else is the start page.
 
 ### Scoring
 
 - **Maze:** 100 for each door opened. Finishing adds 300, plus 100 for each life left and up to 200 for speed.
 - **Leaf Jump:** 10 for each coin and up to 100 for height. Reaching the top adds 200, plus 50 for each life left.
 - **Squash the Mole:** 1 for each mole squashed in the 1:30 time limit. Clock moles add 5 seconds, bombs take 10.
+- **Word Search:** 100 for each word found. Finding them all adds 2 for each second left of the 2:00 time limit.
 
 ### Game rules, from the sketches
 
 - **Maze:** 3 lives. One of three levers opens the first door and a wrong lever costs a life. Poison apples cost a life, a heart gives one back, a second lever opens the last door.
 - **Leaf Jump:** 3 lives. Normal leaves may hold a coin, fast leaves slide, sting leaves cost a life, golden leaves give a life, falling costs a life. Reach the top to win.
 - **Squash the Mole:** 8 holes, moles pop up and go back in, getting faster over time.
+- **Word Search:** an 8 by 8 grid hides four words (table, chair, moss, pen, translated for each language; Japanese uses a hiragana grid). Words go across or down, never backwards. Slide from the first letter to the last, or tap the first and then the last. A new layout is made for every try, each word appears exactly once, and a short blocklist keeps rude words from forming by accident. The words live in `wordList` in the `T` object.
 
 ## Shared storage
 
@@ -48,6 +50,7 @@ Live site: https://my-purple-studios.github.io/funest-wonderland/
 - **Moderating:** delete a row in the `scores` tab to remove it from the leaderboard.
 - **Changing the script:** paste the new `sheet/Code.gs` into the sheet's Apps Script editor, then use Deploy, Manage deployments, edit, New version. That keeps the same address. A brand new deployment gets a new address, and `SHARED_URL` would have to change.
 - The endpoint is public and has no logins, so fake entries are possible.
+- **Adding a game:** the script only accepts the games named in its `GAMES` list. Until a new game is added there and a new version is deployed, its scores stay on the player's device.
 
 ## The flyer
 
